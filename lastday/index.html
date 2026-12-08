@@ -591,7 +591,7 @@ footer{
         <span class="s2">NDC — THE LAST DAY</span>
       </div>
       <ul class="stats">
-        <li class="stat"><div class="n" data-to="66">৬৬</div><div class="l">ছবি</div></li>
+        <li class="stat"><div class="n" data-to="77">৭৭</div><div class="l">ছবি</div></li>
         <li class="stat"><div class="n" data-to="7">৭</div><div class="l">ভিডিও</div></li>
         <li class="stat"><div class="n" data-to="1">১</div><div class="l">শেষ ক্লাস</div></li>
         <li class="stat"><div class="n">∞</div><div class="l">স্মৃতি</div></li>
@@ -633,8 +633,8 @@ footer{
       </p>
     </div>
     <div class="filters" role="tablist" aria-label="গ্যালারি ফিল্টার">
-      <button class="chip on" data-f="all" role="tab" aria-selected="true">সব <span class="c" id="c-all">৭৩</span></button>
-      <button class="chip" data-f="i" role="tab" aria-selected="false">ছবি <span class="c" id="c-i">৬৬</span></button>
+      <button class="chip on" data-f="all" role="tab" aria-selected="true">সব <span class="c" id="c-all">৮৪</span></button>
+      <button class="chip" data-f="i" role="tab" aria-selected="false">ছবি <span class="c" id="c-i">৭৭</span></button>
       <button class="chip" data-f="v" role="tab" aria-selected="false">ভিডিও <span class="c" id="c-v">৭</span></button>
     </div>
   </div>
@@ -891,13 +891,28 @@ const STATIC = [
 ['i','1yqdYSAX3FYBWZyl3Le-VwDFH68jfuAw9','IMG_20261206_175648 (1).jpg'],
 ['i','1-8ZvSmy7RhTx0Txn0-nO7GNtIALwJTES','IMG_20261206_180508.jpg'],
 ['i','1xaqWZaeKA8M3xj0GgZaYHjyyk5JY5RBU','IMG_20261206_180639.jpg'],
-['i','1J58CvnS1g2JxjGrRd_rbHCRtWuWRbpIf','Screenshot_20261206_194236_Instagram.jpg']
+['i','1J58CvnS1g2JxjGrRd_rbHCRtWuWRbpIf','Screenshot_20261206_194236_Instagram.jpg'],
+/* নতুন যোগ হওয়া ছবি (ডিসেম্বর ৭–৮ আপলোড) */
+['i','1SmRzHXTap-uUOrzw405nj6uz9aREqPHL','IMG_20261206_172645.jpg'],
+['i','1AZCAH27-EjXYd6hWzjSV6lXPmStaVdCz','IMG_20261206_172641.jpg'],
+['i','1L3SLACYXxL_ohDNKdvA_kQrRxrCAV8rW','IMG_20261206_172639.jpg'],
+['i','14g6zVHP6jZOvGaRJM2QF9Lym5WQ2N6RG','IMG_20261206_172711.jpg'],
+['i','1RdJD0iMKChIHNxpWfK-ye1QHNc6Detvx','IMG-20261206-WA0463.jpg'],
+['i','1808WGFUwQXIoM0DvibYpuDEpxMRNYOcq','IMG-20261206-WA0320.jpg'],
+['i','1bPQPZAQg4jpKiZ1WilQ04QrQlP8QRZZR','IMG-20261206-WA0317.jpg'],
+['i','1O0zdr1w19g5aVo61RZVe3ys8VD_fIxuk','IMG-20261206-WA0315.jpg'],
+['i','1nDSHVkS1ZG0zreFORmyEUxb0w336591n','IMG_20261208_061318.jpg'],
+['i','1zIhsA-6y7Q6c0qbEIZDZIGRSYn-9c5tV','IMG20261206154552.jpg'],
+['i','1YoDSlxWN9LtWcsweXZarVD2m7rIKhHqy','IMG-20261207-WA0012.jpg'],
+['i','1WDVQ_Rl_FHUQCyq02nnzo8HofJ6GcObD','Scanned_20261208-0823.jpg']
 ];
-let M = STATIC;
+/* লাইভ API-র মতোই সাজানো: আগে ভিডিও, তারপর নাম অনুযায়ী ছবি */
+const cmpMedia = (a,b)=> a[0]===b[0] ? a[2].localeCompare(b[2]) : (a[0]==='v' ? -1 : 1);
+let M = STATIC.slice().sort(cmpMedia);
 let LIVE = false;
 
 /* প্রায় একই (burst) ছবি — গ্যালারিতে লুকানো, ড্রাইভে সব আছে */
-const HIDDEN = new Set(["1W9N0ihcgIAiv9RcTaQHG2VrJf3Voa9tf","1bglLzX8z9_KGElzWxTCbSkEzSXm8wrVf","1fdbK2S476hbyporIbYapF06r2kIdpbyO","1y2Um4SBP2SvZG1KMusCj3oDgxDcH_wdK","1RnsCv_IS_J_JGsa5HUAa332cdtJy6lRM","1_RsB6tvjB5uBzTruub2qRxMmVm9lD8tH","1R5EiNV1OuIZMtvHbcNv-OxZa2-vSFMrH","1gcWT89lQonqajr_xYEqd2qH4f2cyutk5","1NNMdx5rglMDghx2tzQYl7dyXPe2z87sC","1sHWS33pkLSOXwpe4PWWMhB5cRur73Sr_","1o9WM27FvObFhiGexdjgRyVoQ3uZTse8K","1vm3gasEKVHm-b-XNDEyCozGj5l5O3JeG","1J3nogTdNpQYHH8qUI5ljJWLt0boHjrOj","16bEUIn9lX-Cq44iRnVtwXTZXfVox_erS"]);
+const HIDDEN = new Set(["1W9N0ihcgIAiv9RcTaQHG2VrJf3Voa9tf","1bglLzX8z9_KGElzWxTCbSkEzSXm8wrVf","1fdbK2S476hbyporIbYapF06r2kIdpbyO","1y2Um4SBP2SvZG1KMusCj3oDgxDcH_wdK","1RnsCv_IS_J_JGsa5HUAa332cdtJy6lRM","1_RsB6tvjB5uBzTruub2qRxMmVm9lD8tH","1R5EiNV1OuIZMtvHbcNv-OxZa2-vSFMrH","1gcWT89lQonqajr_xYEqd2qH4f2cyutk5","1NNMdx5rglMDghx2tzQYl7dyXPe2z87sC","1sHWS33pkLSOXwpe4PWWMhB5cRur73Sr_","1o9WM27FvObFhiGexdjgRyVoQ3uZTse8K","1vm3gasEKVHm-b-XNDEyCozGj5l5O3JeG","1J3nogTdNpQYHH8qUI5ljJWLt0boHjrOj","16bEUIn9lX-Cq44iRnVtwXTZXfVox_erS","1808WGFUwQXIoM0DvibYpuDEpxMRNYOcq"]);
 /* সঠিক ফরম্যাট: sz=w1600 — sz=1600 দিলে Google 165px পাঠায়! */
 const thumbUrl = (id,sz) => `https://drive.google.com/thumbnail?id=${id}&sz=w${sz||400}`;
 
@@ -953,6 +968,7 @@ let current = [];
 let FILTER = 'all';
 
 function buildGrid(filter='all'){
+  _seen.length = 0; /* রেন্ডার-প্রতি রিসেট — নইলে আগের পাসের হ্যাশে ছবি নিজেকেই ডুপ চেনে লুকিয়ে দেয় */
   grid.innerHTML = '';
   current = [];
   let shown = 0;
@@ -1201,7 +1217,7 @@ async function fetchLiveList(){
   const media = files
     .filter(f => /^image\//.test(f.mimeType) || /^video\//.test(f.mimeType))
     .map(f => [ /^video\//.test(f.mimeType) ? 'v' : 'i', f.id, f.name ])
-    .sort((a,b) => a[0] === b[0] ? a[2].localeCompare(b[2]) : (a[0] === 'v' ? -1 : 1));
+    .sort(cmpMedia);
   return media;
 }
 
@@ -1219,11 +1235,15 @@ async function boot(){
   refreshing = true;
   try{
     const live = await fetchLiveList();
-    if(live.length && (!LIVE || live.length !== M.length)){
-      M = live;
+    if(live.length){
+      /* শুধু তখনই রি-রেন্ডার যখন আসলেই কিছু বদলেছে — নয়তো প্রতিবার ফ্লিকার + ডুপ-বাগ */
+      const changed = live.length !== M.length || live.some((x,i)=> !M[i] || M[i][1] !== x[1]);
+      if(changed){
+        M = live;
+        rerender();
+        console.info('[album] লাইভ ডাটা আপডেট হয়েছে:', M.length, 'টি ফাইল');
+      }
       LIVE = true;
-      rerender();
-      console.info('[album] লাইভ ডাটা লোড হয়েছে:', M.length, 'টি ফাইল');
     }
   }catch(err){
     console.warn('[album] Drive API ব্যর্থ — স্থির তালিকা দেখানো হচ্ছে।', err);
