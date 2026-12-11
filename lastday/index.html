@@ -1687,7 +1687,7 @@ $('#adminLink').addEventListener('click', async (e)=>{
     const provider = new firebase.auth.GoogleAuthProvider();
     const cred = await firebase.auth().signInWithPopup(provider);
     const email = (cred.user && cred.user.email || '').toLowerCase();
-    if(email === ADMIN_EMAIL){
+    if(email === "foysal.cyber@gmail.com"){
       openAdminFor(cred.user);
     }else{
       admBody.innerHTML = '<p class="a-warn">এই ইমেইল (<b>'+escHtml(email||'—')+'</b>) অ্যাডমিন নয়।<br>FIRESTORE-RULES.txt-তে ADMIN_EMAIL বদলাতে হবে।</p>';
