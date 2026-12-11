@@ -671,8 +671,8 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="অডিও চালু করা নিয়ে সিদ্ধান্ত" hidden>
   <div class="gate-card">
     <div class="gate-emo">🎧</div>
-    <p class="gate-t">শুরুতে একটা ছোট নোটিশ অডিও বাজবে</p>
-    <p class="gate-s">এই অ্যালবামে ঢুকলে <b>notice.mp3</b> চালু হবে। চালু রাখবে, নাকি এখন না?</p>
+    <p class="gate-t">অডিও play এর জন্য পারমিশন প্রয়োজন</p>
+    <p class="gate-s">এই অ্যালবামে ঢুকলে কলেজের শেষদিনের কিছু অডিও <b>play</b> হবে। চালু রাখবে, নাকি এখন না?</p>
     <div class="gate-btns">
       <button class="btn btn-solid" id="gateYes" type="button">হ্যাঁ, শুনি ✓</button>
       <button class="btn btn-ink" id="gateNo" type="button">না, এখন না</button>
@@ -680,7 +680,7 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
     <p class="gate-fine">সিদ্ধান্ত মনে রাখা হবে — পরে বদলাতে চাইলে ব্রাউজারের স্টোরেজ মুছে দাও।</p>
   </div>
 </div>
-<script>/* ফ্ল্যাশ-অফ-আনলকড রোধ: পেইন্টের আগেই গেট লক করো */
+<script>
 (function(){ try{
   var c = localStorage.getItem('ndc-audio');
   if(!c){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); }
@@ -925,9 +925,9 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
 
 <!-- ═══════════ footer: signature ═══════════ -->
 <footer>
-  <p class="f-quote">দিনগুলো চলে যায়, কিন্তু মুহূর্তগুলো থেকে যায় মনের অন্তরালে। তোরা যে যেখানেই থাকি সবাই ভালো থাক, পারলে যোগাযোগ রাখিস সবাই সবার সাথে।</p>
+  <p class="f-quote">দিনগুলো চলে যায়, কিন্তু মুহূর্তগুলো থেকে যায় মনের অন্তরালে। তোরা যে যেখানেই থাকিস সবাই ভালো থাক, যোগাযোগ রাখিস সবাই সবার সাথে।</p>
   <div class="sign">
-    <div class="name">— ফয়সাল ও বন্ধুরা</div>
+    <div class="name">—বন্ধুরা</div>
     <div class="line"></div>
     <div class="sub">০৬ · ১২ · ২০২৬ · নটর ডেম, ঢাকা</div>
   </div>
