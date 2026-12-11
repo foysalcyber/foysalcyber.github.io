@@ -546,10 +546,144 @@ footer{
   .card,.reveal{opacity:1 !important; transform:rotate(var(--rot,0deg)) !important}
   .card.in{animation:none}
 }
+/* ═══════════ audio consent gate ═══════════ */
+.gate{position:fixed; inset:0; z-index:6000; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(14,9,5,.97); /* হাকা ডার্ক — গেট থাকা পর্যন্ত পেজ দেখাবেই না */
+  animation:gateIn .4s ease both}
+@keyframes gateIn{from{opacity:0}}
+.gate-card{width:min(560px,94vw); margin-bottom:clamp(16px,5vh,54px); background:var(--paper,#fbf6ea);
+  border:1.5px solid rgba(70,55,40,.25); border-radius:14px; padding:26px 26px 18px; text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.6); position:relative;
+  background-image:repeating-linear-gradient(0deg,rgba(70,55,40,.045) 0 1px,transparent 1px 28px)}
+.gate-card::before{content:""; position:absolute; top:-11px; left:50%; transform:translateX(-50%) rotate(-1.5deg);
+  width:96px; height:22px; background:rgba(224,143,78,.4); border:1px dashed rgba(160,90,40,.55)}
+.gate-emo{font-size:34px; margin-bottom:4px}
+.gate-t{font-family:var(--hand,#'Comic Sans MS',cursive); font-size:22px; color:var(--ink,#2b2118); margin:0 0 6px}
+.gate-s{font-size:14.5px; line-height:1.65; color:var(--ink2,#5f5245); margin:0 0 16px}
+.gate-s b{color:var(--terra,#c05621)}
+.gate-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.gate-btns .btn{min-width:150px; padding:13px 22px; font-size:15.5px; cursor:pointer}
+.gate-fine{font-size:11.5px; color:var(--ink3,#8a7c6b); margin:14px 0 0; opacity:.85}
+html.gate-on, html.gate-on body{overflow:hidden !important; height:100%}
+html.gate-on *{pointer-events:none !important}
+html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
+
+/* ═══════════ your-story form + live feed ═══════════ */
+.story-wrap{display:grid; grid-template-columns:.95fr 1.05fr; gap:26px; align-items:start}
+@media(max-width:900px){.story-wrap{grid-template-columns:1fr}}
+.story-form{background:#fffdf6; border:1.5px solid rgba(70,55,40,.22); border-radius:12px;
+  padding:24px 24px 20px; position:relative; transform:rotate(-.5deg);
+  box-shadow:0 14px 34px rgba(70,55,40,.12);
+  background-image:repeating-linear-gradient(0deg,rgba(70,55,40,.05) 0 1px,transparent 1px 27px)}
+.story-form::before{content:""; position:absolute; top:-12px; left:22px; width:88px; height:24px;
+  background:rgba(224,143,78,.42); border:1px dashed rgba(160,90,40,.55); transform:rotate(-3deg)}
+.sf-l{display:block; font-family:var(--mono,#monospace); font-size:11px; letter-spacing:.18em;
+  color:var(--terra,#c05621); margin:14px 0 6px; text-transform:uppercase}
+.sf-l:first-child{margin-top:0}
+.sf-in{width:100%; box-sizing:border-box; background:#fff; border:1.5px solid rgba(70,55,40,.3);
+  border-radius:7px; padding:11px 13px; font-size:15.5px; color:var(--ink,#2b2118);
+  font-family:inherit; transition:.2s; outline:none}
+.sf-in:focus{border-color:var(--terra,#c05621); box-shadow:0 0 0 3px rgba(224,143,78,.18)}
+.sf-in::placeholder{color:#a99b8a}
+.sf-ta{resize:vertical; min-height:110px; line-height:1.6}
+.sf-chips{display:flex; gap:9px; flex-wrap:wrap; margin:16px 0 18px}
+.sf-chips .chip{cursor:pointer; user-select:none}
+.sf-go{width:100%; padding:14px; font-size:15.5px; cursor:pointer; border:none}
+.sf-go[disabled]{opacity:.55; cursor:wait; transform:none !important; box-shadow:none !important}
+.sf-note{font-size:12px; color:var(--ink3,#8a7c6b); margin:12px 0 0; line-height:1.6; text-align:center}
+.story-feed{display:flex; flex-direction:column; gap:16px; min-height:220px}
+.sf-empty{font-family:var(--hand,#cursive); font-size:17px; color:var(--ink3,#8a7c6b);
+  border:1.5px dashed rgba(70,55,40,.3); border-radius:10px; padding:34px 20px; text-align:center; margin:0}
+.s-card{background:#fffdf6; border:1.5px solid rgba(70,55,40,.2); border-radius:10px; padding:18px 20px 14px;
+  position:relative; box-shadow:0 10px 24px rgba(70,55,40,.1); animation:cardIn .45s cubic-bezier(.2,.8,.3,1) both}
+.s-card:nth-child(odd){transform:rotate(.4deg)}
+.s-card:nth-child(even){transform:rotate(-.4deg)}
+@keyframes cardIn{from{opacity:0; transform:translateY(14px) rotate(0)}}
+.s-card::before{content:""; position:absolute; top:-10px; right:20px; width:70px; height:20px;
+  background:rgba(143,168,132,.4); border:1px dashed rgba(90,120,80,.5); transform:rotate(2deg)}
+.s-tag{display:inline-block; font-family:var(--mono,#monospace); font-size:10px; letter-spacing:.16em;
+  text-transform:uppercase; padding:3px 9px; border-radius:20px; margin-bottom:9px;
+  background:rgba(224,143,78,.16); color:#a4501d; border:1px solid rgba(224,143,78,.4)}
+.s-tag[data-t="teacher"]{background:rgba(90,120,80,.15); color:#4a6b3c; border-color:rgba(90,120,80,.4)}
+.s-tag[data-t="call"]{background:rgba(90,110,160,.14); color:#3d548c; border-color:rgba(90,110,160,.4)}
+.s-text{margin:0 0 10px; font-size:15.5px; line-height:1.7; color:var(--ink,#2b2118); white-space:pre-wrap; word-break:break-word}
+.s-meta{display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  font-family:var(--hand,#cursive); font-size:14.5px; color:var(--ink2,#5f5245)}
+.s-meta time{font-family:var(--mono,#monospace); font-size:11px; color:var(--ink3,#8a7c6b)}
+
+/* ═══════════ autoplay-blocked play pill ═══════════ */
+#audioPill{position:fixed; right:18px; bottom:18px; z-index:5500; padding:12px 18px;
+  background:#2b2118; color:#fbf6ea; border:none; border-radius:30px; font-family:inherit;
+  font-size:14.5px; cursor:pointer; box-shadow:0 12px 34px rgba(0,0,0,.4);
+  animation:cardIn .4s ease both; transition:.25s}
+#audioPill:hover{transform:translateY(-2px); background:#3d3125}
+
+/* ═══════════ toast ═══════════ */
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,80px); z-index:6500;
+  background:#2b2118; color:#fbf6ea; padding:13px 22px; border-radius:30px; font-size:14.5px;
+  box-shadow:0 14px 40px rgba(0,0,0,.4); opacity:0; transition:.35s cubic-bezier(.2,.8,.3,1); pointer-events:none;
+  max-width:min(90vw,480px); text-align:center; line-height:1.5}
+.toast.on{transform:translate(-50%,0); opacity:1}
+
+/* ═══════════ admin panel ═══════════ */
+.f-admin{opacity:.35; font-size:15px; transition:.25s}
+.f-admin:hover{opacity:1; transform:rotate(30deg)}
+.admin{position:fixed; inset:0; z-index:6400; background:rgba(14,9,5,.88); display:flex;
+  align-items:center; justify-content:center; padding:20px; animation:gateIn .3s ease both}
+.admin[hidden]{display:none}
+.admin-box{width:min(620px,96vw); max-height:86vh; overflow:auto; background:#fffdf6;
+  border:1.5px solid rgba(70,55,40,.3); border-radius:14px; padding:26px 26px 22px; position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.admin-box::before{content:""; position:absolute; top:-11px; left:28px; width:96px; height:22px;
+  background:rgba(90,110,160,.35); border:1px dashed rgba(60,80,140,.55); transform:rotate(-2deg)}
+.admin-h{font-family:var(--hand,#cursive); font-size:23px; margin:0 0 4px; color:var(--ink,#2b2118)}
+.admin-sub{font-size:13px; color:var(--ink3,#8a7c6b); margin:0 0 18px}
+.admin-x{position:absolute; top:14px; right:16px; background:none; border:none; font-size:22px;
+  cursor:pointer; color:var(--ink3,#8a7c6b); line-height:1; padding:4px 8px}
+.admin-x:hover{color:var(--terra,#c05621)}
+.a-item{border:1.5px solid rgba(70,55,40,.2); border-radius:10px; padding:15px 17px; margin-bottom:13px;
+  background:#fff; animation:cardIn .35s ease both}
+.a-item p{margin:7px 0 10px; font-size:14.5px; line-height:1.65; color:var(--ink,#2b2118); white-space:pre-wrap; word-break:break-word}
+.a-who{font-family:var(--hand,#cursive); font-size:16px; color:var(--ink2,#5f5245)}
+.a-btns{display:flex; gap:10px; flex-wrap:wrap}
+.a-btns button{padding:9px 16px; font-size:13.5px; border-radius:7px; cursor:pointer; font-family:inherit; border:1.5px solid transparent; transition:.2s}
+.a-ok{background:#3d7a2f; color:#fff}
+.a-ok:hover{background:#336826; transform:translateY(-1px)}
+.a-no{background:transparent; color:#a4442a; border-color:rgba(164,68,42,.45)}
+.a-no:hover{background:rgba(164,68,42,.08)}
+.a-sign{width:100%; padding:14px; font-size:15px; cursor:pointer; border:none; margin-top:6px}
+.a-empty{text-align:center; font-family:var(--hand,#cursive); font-size:18px; color:var(--ink3,#8a7c6b);
+  border:1.5px dashed rgba(70,55,40,.3); border-radius:10px; padding:34px 16px; margin:0}
+.a-warn{background:rgba(164,68,42,.09); border:1.5px solid rgba(164,68,42,.35); border-radius:9px;
+  padding:13px 16px; font-size:13.5px; color:#8c3a22; line-height:1.6; margin:0 0 14px}
+@media(max-width:640px){
+  .gate-card{padding:22px 18px 16px}
+  .gate-btns .btn{min-width:130px; flex:1}
+  .story-form{padding:20px 17px 17px}
+}
 </style>
 </head>
 <body>
 <div id="prog"></div>
+
+<!-- ═══════════ audio consent gate (cookie-style) ═══════════ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="অডিও চালু করা নিয়ে সিদ্ধান্ত" hidden>
+  <div class="gate-card">
+    <div class="gate-emo">🎧</div>
+    <p class="gate-t">শুরুতে একটা ছোট নোটিশ অডিও বাজবে</p>
+    <p class="gate-s">এই অ্যালবামে ঢুকলে <b>notice.mp3</b> চালু হবে। চালু রাখবে, নাকি এখন না?</p>
+    <div class="gate-btns">
+      <button class="btn btn-solid" id="gateYes" type="button">হ্যাঁ, শুনি ✓</button>
+      <button class="btn btn-ink" id="gateNo" type="button">না, এখন না</button>
+    </div>
+    <p class="gate-fine">সিদ্ধান্ত মনে রাখা হবে — পরে বদলাতে চাইলে ব্রাউজারের স্টোরেজ মুছে দাও।</p>
+  </div>
+</div>
+<script>/* ফ্ল্যাশ-অফ-আনলকড রোধ: পেইন্টের আগেই গেট লক করো */
+(function(){ try{
+  var c = localStorage.getItem('ndc-audio');
+  if(!c){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); }
+}catch(e){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); } })();</script>
 
 <!-- ═══════════ nav ═══════════ -->
 <nav class="nav">
@@ -725,6 +859,35 @@ footer{
   </div>
 </section>
 
+<!-- ═══════════ your story: submit + live feed ═══════════ -->
+<section class="pad" id="submit">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-label">// YOUR STORY — তোমার কথাও থাকুক</div>
+      <h2>তুমিও লিখে পারো এখানে</h2>
+      <p class="sec-sub">তোমার মনে যা আছে — নাম, কয়েকটা লাইন, বস। ফয়সাল অ্যাপ্রুভ দিলে সবার কাছে লাইভ হয়ে যাবে।</p>
+    </div>
+  </div>
+  <div class="story-wrap reveal">
+    <form class="story-form" id="storyForm" novalidate>
+      <label class="sf-l" for="stName">তোমার নাম</label>
+      <input class="sf-in" id="stName" type="text" maxlength="60" placeholder="যেমন: রুবেল, তানিয়া…" autocomplete="name">
+      <label class="sf-l" for="stText">তোমার কথা</label>
+      <textarea class="sf-in sf-ta" id="stText" maxlength="1500" rows="5" placeholder="স্কুল শেষ হওয়ার দিনটা নিয়ে তোমার মনে যা থাকে…"></textarea>
+      <div class="sf-chips" role="radiogroup" aria-label="কোন ধরনের কথা">
+        <button type="button" class="chip on" data-type="story" role="radio" aria-checked="true">নিজের গল্প</button>
+        <button type="button" class="chip" data-type="teacher" role="radio" aria-checked="false">শিক্ষকদের কথা</button>
+        <button type="button" class="chip" data-type="call" role="radio" aria-checked="false">ডাক</button>
+      </div>
+      <button class="btn btn-solid sf-go" type="submit" id="stGo">পাঠাও — মোদারেশনে যাবে →</button>
+      <p class="sf-note">পাঠানো কথা সবার আগে ফয়সাল দেখবেন। অ্যাপ্রুভ হলে ডান পাশে/নিচে লাইভ দেখা যাবে।</p>
+    </form>
+    <div class="story-feed" id="storyFeed" aria-live="polite">
+      <p class="sf-empty">লাইভ গল্পগুলো এখানে আসবে…</p>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ drive note ═══════════ -->
 <div class="cta-wrap">
   <div class="cta reveal">
@@ -776,9 +939,20 @@ footer{
     <a href="https://foysalcyber.github.io/">← Foysal's PORTFOLIO</a>
     <a href="https://drive.google.com/drive/folders/1qCsq1iDqPI70PqPQSkmalH4RmZn-G9wm" target="_blank" rel="noopener">Google Drive ↗</a>
     <a href="#gallery">অ্যালবাম ↑</a>
+    <a href="#" id="adminLink" class="f-admin" title="admin" aria-label="অ্যাডমিন প্যানেল">⚙</a>
   </div>
   <div class="f-mono">DEVELOPED BY FOYSAL · ROLL 12711068 · LAST DAY ALBUM // NDC // 06.12.2026</div>
 </footer>
+
+<!-- ═══════════ admin panel (hidden) ═══════════ -->
+<div class="admin" id="admin" hidden role="dialog" aria-modal="true" aria-label="অ্যাডমিন প্যানেল">
+  <div class="admin-box">
+    <button class="admin-x" id="admX" aria-label="বন্ধ করো">✕</button>
+    <h3 class="admin-h">⚙ পেন্ডিং গল্প অ্যাপ্রুভ</h3>
+    <p class="admin-sub">যা এখনো লাইভ হয়নি — তোমার ইমেইল দিয়ে সাইন ইন করে দেখো।</p>
+    <div id="admBody"><p class="a-empty">লোড হচ্ছে…</p></div>
+  </div>
+</div>
 
 <!-- ═══════════ lightbox ═══════════ -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ছবি দেখো">
@@ -791,6 +965,9 @@ footer{
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 /* ═══════════════ data ═══════════════ */
 const FOLDER = 'https://drive.google.com/drive/folders/1qCsq1iDqPI70PqPQSkmalH4RmZn-G9wm';
@@ -1087,10 +1264,12 @@ function openLb(i){
     vid.controls = true; vid.playsInline = true; vid.preload = 'metadata';
     vid.poster = 'media/' + id + '.jpg';
     vid.setAttribute('aria-label', name);
+    /* সরাসরি ড্রাইভ থেকে — কোনো লোকাল প্রক্সি লাগে না, GitHub Pages-এও সাথে সাথে চলবে */
     const s1 = document.createElement('source');
-    s1.src = 'stream?id=' + encodeURIComponent(id); s1.type = 'video/mp4';
+    s1.src = `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
+    s1.type = 'video/mp4';
     const s2 = document.createElement('source');
-    s2.src = `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
+    s2.src = `https://drive.google.com/uc?export=download&id=${id}`;
     s2.type = 'video/mp4';
     vid.appendChild(s1); vid.appendChild(s2);
     vid.addEventListener('loadedmetadata', clearLoad);
@@ -1246,9 +1425,272 @@ async function boot(){
     refreshing = false;
   }
 }
+/* ═══════════════ audio queue + consent gate ═══════════════ */
+/* নতুন অডিও যোগ করতে শুধু এই লিস্টে ফাইলের নাম বসাও —
+   একটা শেষ হলে ১.৬ সেকেন্ড গ্যাপ দিয়ে পরেরটা অটো শুরু হবে */
+const AUDIO_QUEUE = [
+  'media/audio/notice.mp3'
+  /* উদাহরণ:
+  , 'media/audio/2nd.mp3'
+  , 'media/audio/3rd.mp3' */
+];
+const AUDIO_GAP_MS = 1600;
+let audioIdx = -1, currentAudio = null, audioUnlocked = false;
+
+function playNextAudio(){
+  if(!audioUnlocked) return;
+  audioIdx++;
+  if(audioIdx >= AUDIO_QUEUE.length) return;      /* কিউ শেষ */
+  const a = new Audio(AUDIO_QUEUE[audioIdx]);
+  currentAudio = a;
+  a.addEventListener('ended', ()=> setTimeout(playNextAudio, AUDIO_GAP_MS));
+  a.addEventListener('error', ()=> setTimeout(playNextAudio, 300)); /* ফাইল না থাকলে পরেরটা */
+  a.play().catch(err=>{
+    /* রিভিজিটে অটোপ্লে ব্লক হলে ছোট পিল দেখাও — এক ট্যাপেই শুরু হবে */
+    if(err && err.name === 'NotAllowedError' && audioIdx === 0) showAudioPill();
+  });
+}
+function startAudioQueue(){ audioIdx = -1; hideAudioPill(); playNextAudio(); }
+
+/* অটোপ্লে ব্লক হলে দেখানো ছোট শুনো-বাটন */
+let pillEl = null;
+function showAudioPill(){
+  if(pillEl) return;
+  pillEl = document.createElement('button');
+  pillEl.id = 'audioPill'; pillEl.type = 'button';
+  pillEl.setAttribute('aria-label', 'অডিও চালু করো');
+  pillEl.innerHTML = '🔊 শুনো';
+  pillEl.addEventListener('click', ()=>{ audioUnlocked = true; startAudioQueue(); });
+  document.body.appendChild(pillEl);
+}
+function hideAudioPill(){ if(pillEl){ pillEl.remove(); pillEl = null; } }
+
+const gate = $('#gate');
+function unlockPage(){
+  document.documentElement.classList.remove('gate-on');
+  if(gate) gate.hidden = true;
+}
+function saveAudioPref(v){ try{ localStorage.setItem('ndc-audio', v); }catch(e){} }
+function audioPref(){ try{ return localStorage.getItem('ndc-audio'); }catch(e){ return null; } }
+
+if(audioPref() === 'yes'){ /* আগেই ছাড় দিয়েছিলে — নীরবে চালু */
+  audioUnlocked = true; startAudioQueue();
+} else if(audioPref() === 'no'){
+  unlockPage();
+} else {
+  /* প্রথমবার — গেট খোলা (HTML-তেই লক করা), বাটন চাপা পর্যন্ত স্ক্রল/ক্লিক বন্ধ */
+  if(gate) gate.hidden = false;
+  document.documentElement.classList.add('gate-on');
+}
+$('#gateYes').addEventListener('click', ()=>{
+  saveAudioPref('yes'); audioUnlocked = true; unlockPage(); startAudioQueue();
+});
+$('#gateNo').addEventListener('click', ()=>{
+  saveAudioPref('no'); audioUnlocked = false; unlockPage();
+});
+/* গেট চলাকালীন কীবোর্ড-স্ক্রলও বন্ধ */
+document.addEventListener('keydown', (e)=>{
+  if(!document.documentElement.classList.contains('gate-on')) return;
+  if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)) e.preventDefault();
+}, {passive:false});
+
+/* ═══════════════ toast helper ═══════════════ */
+let toastEl = null, toastT = null;
+function toast(msg){
+  if(!toastEl){
+    toastEl = document.createElement('div');
+    toastEl.className = 'toast'; toastEl.setAttribute('role','status');
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = msg;
+  requestAnimationFrame(()=> toastEl.classList.add('on'));
+  clearTimeout(toastT);
+  toastT = setTimeout(()=> toastEl.classList.remove('on'), 3800);
+}
+
+/* ═══════════════ firebase: stories + moderation ═══════════════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAFyKvBgd8GUYe24RoiklYm1rIrtCt8mQo",
+  authDomain: "lastday-ndc.firebaseapp.com",
+  projectId: "lastday-ndc",
+  storageBucket: "lastday-ndc.firebasestorage.app",
+  messagingSenderId: "179892578195",
+  appId: "1:179892578195:web:c957bf3e07db7aff3aaa66",
+  measurementId: "G-JQ3T22ZECT"
+};
+/* ⚠️ অ্যাডমিন ইমেইল — FIRESTORE-RULES.txt-তেও এটাই আছে, দুই জায়গায় এক রাখো */
+const ADMIN_EMAIL = 'YOUR_GOOGLE_EMAIL@example.com';
+
+const TYPE_LABEL = { story:'নিজের গল্প', teacher:'শিক্ষকদের কথা', call:'ডাক' };
+let fbReady = false, feedUnsub = null, admUnsub = null;
+
+try{
+  if(typeof firebase !== 'undefined'){
+    firebase.initializeApp(firebaseConfig);
+    fbReady = true;
+  }
+}catch(e){ console.warn('firebase init failed', e); }
+
+function fmtWhen(ts){
+  try{
+    const d = ts && ts.toDate ? ts.toDate() : new Date();
+    const hh = d.getHours(), mm = String(d.getMinutes()).padStart(2,'0');
+    const ampm = hh < 12 ? 'সকাল' : hh < 16 ? 'দুপুর' : hh < 19 ? 'বিকেল' : 'রাত';
+    const h12 = hh % 12 === 0 ? 12 : hh % 12;
+    const months = ['জানু','ফেব','মার্চ','এপ্রিল','মে','জুন','জুল','আগ','সেপ','অক্টো','নভে','ডিসে'];
+    return bn(d.getDate())+' '+months[d.getMonth()]+', '+bn(h12)+':'+bn(mm)+' '+ampm;
+  }catch(e){ return ''; }
+}
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function typeChip(t){
+  const label = TYPE_LABEL[t] || 'কথা';
+  return '<span class="s-tag" data-t="'+escHtml(t)+'">'+escHtml(label)+'</span>';
+}
+
+/* — পাবলিক ফিড: শুধু approved গল্প, realtime — */
+function startFeed(){
+  if(!fbReady){
+    const f0 = $('#storyFeed');
+    if(f0) f0.innerHTML = '<p class="sf-empty">গল্পগুলো লাইভ আসছে — একটু পরে রিফ্রেশ করে দেখো।</p>';
+    return;
+  }
+  if(feedUnsub) return;
+  feedUnsub = firebase.firestore().collection('stories')
+    .where('status','==','approved')
+    .limit(60)
+    .onSnapshot(snap=>{
+      const feed = $('#storyFeed');
+      if(!feed) return;
+      if(snap.empty){
+        feed.innerHTML = '<p class="sf-empty">এখনো কেউ কিছু লেখেনি — তুমিই প্রথম হও!</p>';
+        return;
+      }
+      const items = [];
+      snap.forEach(d=> items.push({id:d.id, ...d.data()}));
+      items.sort((a,b)=> (b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0)
+                       - (a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0));
+      feed.innerHTML = items.map(it =>
+        '<article class="s-card">'+ typeChip(it.type) +
+        '<p class="s-text">'+escHtml(it.text)+'</p>' +
+        '<div class="s-meta"><span>— '+escHtml(it.name)+'</span>' +
+        '<time datetime="'+(it.createdAt && it.createdAt.toDate ? it.createdAt.toDate().toISOString() : '')+'">'+
+        fmtWhen(it.createdAt)+'</time></div></article>'
+      ).join('');
+    }, err=> console.warn('feed error', err));
+}
+
+/* — ফর্ম সাবমিশন: status=pending — */
+let stType = 'story';
+document.querySelectorAll('.sf-chips .chip').forEach(ch=>{
+  ch.addEventListener('click', ()=>{
+    document.querySelectorAll('.sf-chips .chip').forEach(c=>{ c.classList.remove('on'); c.setAttribute('aria-checked','false'); });
+    ch.classList.add('on'); ch.setAttribute('aria-checked','true');
+    stType = ch.dataset.type || 'story';
+  });
+});
+$('#storyForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const name = $('#stName').value.trim();
+  const text = $('#stText').value.trim();
+  if(!name){ toast('নাম তো লিখে দাও ✍️'); $('#stName').focus(); return; }
+  if(text.length < 4){ toast('একটু বেশি লিখে পাঠাও — অন্তত ৪ অক্ষর 💛'); $('#stText').focus(); return; }
+  if(!fbReady){ toast('সংযোগ হয়নি — একটু পরে আবার চেষ্টা করো'); return; }
+  const go = $('#stGo');
+  go.disabled = true; go.textContent = 'পাঠানো হচ্ছে…';
+  try{
+    await firebase.firestore().collection('stories').add({
+      name: name.slice(0,60),
+      text: text.slice(0,1500),
+      type: stType,
+      status: 'pending',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    $('#stName').value = ''; $('#stText').value = '';
+    toast('মোদারেশনে পাঠানো হয়েছে ✓ — অ্যাপ্রুভ হলে লাইভ হবে');
+  }catch(err){
+    console.warn(err);
+    toast('পাঠানো যায়নি — আবার চেষ্টা করো');
+  }
+  go.disabled = false; go.textContent = 'পাঠাও — মোদারেশনে যাবে →';
+});
+
+/* — অ্যাডমিন: hidden লিংক → Google sign-in → approve/reject — */
+const adminEl = $('#admin'), admBody = $('#admBody');
+function closeAdmin(){ adminEl.hidden = true; if(admUnsub){ admUnsub(); admUnsub = null; } }
+$('#admX').addEventListener('click', closeAdmin);
+adminEl.addEventListener('click', e=>{ if(e.target === adminEl) closeAdmin(); });
+
+function renderPending(snap){
+  if(snap.empty){ admBody.innerHTML = '<p class="a-empty">✓ কোনো পেন্ডিং নেই — সব ক্লিয়ার!</p>'; return; }
+  const items = [];
+  snap.forEach(d=> items.push({id:d.id, ...d.data()}));
+  items.sort((a,b)=> (a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0)
+                   - (b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0));
+  admBody.innerHTML = items.map(it =>
+    '<div class="a-item" data-id="'+escHtml(it.id)+'">'+ typeChip(it.type) +
+    '<div class="a-who">'+escHtml(it.name)+' লিখেছেন</div>' +
+    '<p>'+escHtml(it.text)+'</p>' +
+    '<div class="a-btns">' +
+      '<button class="a-ok" data-act="ok">✓ অ্যাপ্রুভ — লাইভ করো</button>' +
+      '<button class="a-no" data-act="no">✕ বাতিল</button>' +
+    '</div></div>'
+  ).join('');
+}
+async function openAdminFor(user){
+  admBody.innerHTML = '<p class="a-empty">লোড হচ্ছে…</p>';
+  if(admUnsub){ admUnsub(); admUnsub = null; }
+  admUnsub = firebase.firestore().collection('stories')
+    .where('status','==','pending')
+    .limit(50)
+    .onSnapshot(snap=> renderPending(snap), err=>{
+      console.warn(err);
+      admBody.innerHTML = '<p class="a-warn">পড়া যায়নি — Rules ঠিক আছে তো দেখো? (Firestore → Rules)</p>';
+    });
+}
+adminEl.addEventListener('click', async (e)=>{
+  const btn = e.target.closest('button[data-act]');
+  if(!btn) return;
+  const id = btn.closest('.a-item').dataset.id;
+  const act = btn.dataset.act;
+  btn.disabled = true;
+  try{
+    if(act === 'ok'){
+      await firebase.firestore().collection('stories').doc(id).update({ status:'approved', reviewedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      toast('অ্যাপ্রুভ হয়েছে ✓ — এখন সবার কাছে লাইভ');
+    }else{
+      await firebase.firestore().collection('stories').doc(id).delete();
+      toast('বাতিল করা হয়েছে');
+    }
+  }catch(err){ console.warn(err); toast('কাজটা হয়নি — আবার চেষ্টা করো'); btn.disabled = false; }
+});
+$('#adminLink').addEventListener('click', async (e)=>{
+  e.preventDefault();
+  if(!fbReady){ toast('ফায়ারবেস লোড হয়নি'); return; }
+  adminEl.hidden = false;
+  admBody.innerHTML = '<p class="a-empty">সাইন ইন হচ্ছে…</p>';
+  try{
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const cred = await firebase.auth().signInWithPopup(provider);
+    const email = (cred.user && cred.user.email || '').toLowerCase();
+    if(email === ADMIN_EMAIL){
+      openAdminFor(cred.user);
+    }else{
+      admBody.innerHTML = '<p class="a-warn">এই ইমেইল (<b>'+escHtml(email||'—')+'</b>) অ্যাডমিন নয়।<br>FIRESTORE-RULES.txt-তে ADMIN_EMAIL বদলাতে হবে।</p>';
+      await firebase.auth().signOut();
+    }
+  }catch(err){
+    console.warn(err);
+    admBody.innerHTML = '<p class="a-warn">সাইন ইন করা গেল না — পপ-আপ ব্লক হয়েছে কি Authentication-এ Google চালু নেই?</p>';
+  }
+});
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !adminEl.hidden) closeAdmin(); });
+
 buildGrid();
 fillReel();
 boot();
+startFeed();
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) boot(); });
 setInterval(()=>{ if(!document.hidden) boot(); }, 60000);
 </script>
