@@ -612,13 +612,6 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
   font-family:var(--hand,#cursive); font-size:14.5px; color:var(--ink2,#5f5245)}
 .s-meta time{font-family:var(--mono,#monospace); font-size:11px; color:var(--ink3,#8a7c6b)}
 
-/* ═══════════ autoplay-blocked play pill ═══════════ */
-#audioPill{position:fixed; right:18px; bottom:18px; z-index:5500; padding:12px 18px;
-  background:#2b2118; color:#fbf6ea; border:none; border-radius:30px; font-family:inherit;
-  font-size:14.5px; cursor:pointer; box-shadow:0 12px 34px rgba(0,0,0,.4);
-  animation:cardIn .4s ease both; transition:.25s}
-#audioPill:hover{transform:translateY(-2px); background:#3d3125}
-
 /* ═══════════ toast ═══════════ */
 .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,80px); z-index:6500;
   background:#2b2118; color:#fbf6ea; padding:13px 22px; border-radius:30px; font-size:14.5px;
@@ -681,10 +674,9 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
   </div>
 </div>
 <script>
-(function(){ try{
-  var c = localStorage.getItem('ndc-audio');
-  if(!c){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); }
-}catch(e){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); } })();</script>
+/* প্রতিবার ঢুকার সময়ই গেট — কোনো সিদ্ধান্ত মনে রাখা হবে না */
+(function(){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); })();
+</script>
 
 <!-- ═══════════ nav ═══════════ -->
 <nav class="nav">
@@ -1234,50 +1226,16 @@ function openLb(i){
   if(i<0 || i>=current.length) return;
   lbIdx = i;
   const [t,id,name] = M[current[i]];
+  if(t==='v'){
+    /* ভিডিও — পেজে প্লে করা হবে না, ক্লিক করলেই সরাসরি ড্রাইভে খুলে প্লে হবে */
+    window.open('https://drive.google.com/file/d/'+id+'/preview', '_blank', 'noopener');
+    return;
+  }
   lbStage.innerHTML = '<span class="lb-load">খোলা হচ্ছে…</span>';
   const cap = document.createElement('div');
   cap.className = 'lb-cap';
   cap.innerHTML = `<span class="no">№ ${pad3(i+1)} / ${pad3(current.length)}</span><span>${name}</span>`;
-  if(t==='v'){
-    const clearLoad = ()=>{ const l=lbStage.querySelector('.lb-load'); if(l) l.remove(); };
-    const hint = ()=>{
-      if(lbStage.querySelector('.lb-hint')) return;
-      const h = document.createElement('div');
-      h.className = 'lb-hint';
-      h.innerHTML = 'ভিডিও লোড হয়নি — ইন্টারনেট সংযোগ দেখো, অথবা নিচের <b>ড্রাইভে খোলো ↗</b> বাটনে চাপো।';
-      lbStage.appendChild(h);
-    };
-    const useFrame = ()=>{
-      const v = lbStage.querySelector('video'); if(v) v.remove();
-      if(lbStage.querySelector('iframe')) return;
-      const fr = document.createElement('iframe');
-      fr.src = `https://drive.google.com/file/d/${id}/preview`;
-      fr.allow = 'autoplay; encrypted-media; fullscreen';
-      fr.setAttribute('allowfullscreen','');
-      fr.addEventListener('load', clearLoad);
-      lbStage.insertBefore(fr, cap);
-      setTimeout(()=>{ if(lbStage.querySelector('.lb-load')){ clearLoad(); hint(); } }, 12000);
-    };
-    const vid = document.createElement('video');
-    vid.controls = true; vid.playsInline = true; vid.preload = 'metadata';
-    vid.poster = 'media/' + id + '.jpg';
-    vid.setAttribute('aria-label', name);
-    /* সরাসরি ড্রাইভ থেকে — কোনো লোকাল প্রক্সি লাগে না, GitHub Pages-এও সাথে সাথে চলবে */
-    const s1 = document.createElement('source');
-    s1.src = `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
-    s1.type = 'video/mp4';
-    const s2 = document.createElement('source');
-    s2.src = `https://drive.google.com/uc?export=download&id=${id}`;
-    s2.type = 'video/mp4';
-    vid.appendChild(s1); vid.appendChild(s2);
-    vid.addEventListener('loadedmetadata', clearLoad);
-    vid.addEventListener('loadeddata', clearLoad);
-    vid.addEventListener('error', useFrame);
-    lbStage.appendChild(vid);
-    lbStage.appendChild(cap);
-    setTimeout(()=>{ if(vid.readyState === 0 && !lbStage.querySelector('iframe')){ clearLoad(); hint(); } }, 15000);
-  } else {
-    const im = document.createElement('img');
+  const im = document.createElement('img');
     im.alt = name;
     
     const chain = ['media/hi/'+id+'.jpg', thumbUrl(id,1600), 'media/'+id+'.jpg'];
@@ -1287,7 +1245,6 @@ function openLb(i){
     im.addEventListener('error', ()=>{ step++; if(step < chain.length) im.src = chain[step]; else { const l=lbStage.querySelector('.lb-load'); if(l) l.remove(); } });
     lbStage.appendChild(im);
     lbStage.appendChild(cap);
-  }
   lbOpen.href = viewUrl(id);
   lb.classList.add('on');
   document.body.style.overflow = 'hidden';
@@ -1298,7 +1255,15 @@ function closeLb(){
   lbStage.innerHTML = '';
   document.body.style.overflow = '';
 }
-function step(d){ openLb((lbIdx + d + current.length) % current.length); }
+function step(d){
+  /* ভিডিও আইটেম বাদ — সেগুলো তো সরাসরি ড্রাইভে খোলে */
+  let n = lbIdx, found = false;
+  for(let k=0; k<current.length; k++){
+    n = (n + d + current.length) % current.length;
+    if(M[current[n]][0] !== 'v'){ found = true; break; }
+  }
+  if(found) openLb(n);
+}
 
 $('#lbX').addEventListener('click', closeLb);
 $('#lbP').addEventListener('click', ()=>step(-1));
@@ -1443,48 +1408,21 @@ function playNextAudio(){
   currentAudio = a;
   a.addEventListener('ended', ()=> setTimeout(playNextAudio, AUDIO_GAP_MS));
   a.addEventListener('error', ()=> setTimeout(playNextAudio, 300)); /* ফাইল না থাকলে পরেরটা */
-  a.play().catch(err=>{
-    /* রিভিজিটে অটোপ্লে ব্লক হলে ছোট পিল দেখাও — এক ট্যাপেই শুরু হবে */
-    if(err && err.name === 'NotAllowedError' && audioIdx === 0) showAudioPill();
-  });
+  a.play().catch(()=>{ /* ব্লক হলে নীরবে বাদ — পেজ ভাঙবে না */ });
 }
-function startAudioQueue(){ audioIdx = -1; hideAudioPill(); playNextAudio(); }
-
-/* অটোপ্লে ব্লক হলে দেখানো ছোট শুনো-বাটন */
-let pillEl = null;
-function showAudioPill(){
-  if(pillEl) return;
-  pillEl = document.createElement('button');
-  pillEl.id = 'audioPill'; pillEl.type = 'button';
-  pillEl.setAttribute('aria-label', 'অডিও চালু করো');
-  pillEl.innerHTML = '🔊 শুনো';
-  pillEl.addEventListener('click', ()=>{ audioUnlocked = true; startAudioQueue(); });
-  document.body.appendChild(pillEl);
-}
-function hideAudioPill(){ if(pillEl){ pillEl.remove(); pillEl = null; } }
+function startAudioQueue(){ audioIdx = -1; playNextAudio(); }
 
 const gate = $('#gate');
 function unlockPage(){
   document.documentElement.classList.remove('gate-on');
   if(gate) gate.hidden = true;
 }
-function saveAudioPref(v){ try{ localStorage.setItem('ndc-audio', v); }catch(e){} }
-function audioPref(){ try{ return localStorage.getItem('ndc-audio'); }catch(e){ return null; } }
-
-if(audioPref() === 'yes'){ /* আগেই ছাড় দিয়েছিলে — নীরবে চালু */
-  audioUnlocked = true; startAudioQueue();
-} else if(audioPref() === 'no'){
-  unlockPage();
-} else {
-  /* প্রথমবার — গেট খোলা (HTML-তেই লক করা), বাটন চাপা পর্যন্ত স্ক্রল/ক্লিক বন্ধ */
-  if(gate) gate.hidden = false;
-  document.documentElement.classList.add('gate-on');
-}
+/* গেট প্রতিবার পেজে ঢুকার সময়ই আগের স্ক্রিপ্ট খুলে দেয় — কিছু মনে রাখা হয় না */
 $('#gateYes').addEventListener('click', ()=>{
-  saveAudioPref('yes'); audioUnlocked = true; unlockPage(); startAudioQueue();
+  audioUnlocked = true; unlockPage(); startAudioQueue();
 });
 $('#gateNo').addEventListener('click', ()=>{
-  saveAudioPref('no'); audioUnlocked = false; unlockPage();
+  audioUnlocked = false; unlockPage();
 });
 /* গেট চলাকালীন কীবোর্ড-স্ক্রলও বন্ধ */
 document.addEventListener('keydown', (e)=>{
@@ -1517,7 +1455,7 @@ const firebaseConfig = {
   measurementId: "G-JQ3T22ZECT"
 };
 /* ⚠️ অ্যাডমিন ইমেইল — FIRESTORE-RULES.txt-তেও এটাই আছে, দুই জায়গায় এক রাখো */
-const ADMIN_EMAIL = 'YOUR_GOOGLE_EMAIL@example.com';
+const ADMIN_EMAIL = 'foysal.cyber@gmail.com';
 
 const TYPE_LABEL = { story:'নিজের গল্প', teacher:'শিক্ষকদের কথা', call:'ডাক' };
 let fbReady = false, feedUnsub = null, admUnsub = null;
