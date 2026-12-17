@@ -289,6 +289,7 @@ td .fp.fp-tip{position:relative}
       <button class="tab" data-tab="devices">📱 Known Devices</button>
       <button class="tab" data-tab="sessions">👤 Sessions</button>
       <button class="tab" data-tab="conversations">💬 Conversations</button>
+      <button class="tab" data-tab="cleanup">🧹 Account cleanup</button>
       <button class="tab" data-tab="settings">⚙ Settings</button>
     </div>
 
@@ -296,7 +297,7 @@ td .fp.fp-tip{position:relative}
     <div class="tab-content" id="tab-logs">
         <div class="filters">
         <div class="search-wrap"><input type="text" id="log-search" placeholder="Search by name, device, IP, fingerprint…"></div>
-        <select id="log-filter"><option value="all">All users</option><option value="Anik">Anik</option><option value="Nusrat">Nusrat</option><option value="Arpa">Arpa</option></select>
+        <select id="log-filter"><option value="all">All users</option><option value="Anik">Anik</option><option value="Nusrat">Nusrat</option></select>
         <button class="filter-btn active" id="filter-today">Today</button>
         <button class="filter-btn" id="filter-all">All time</button>
       </div>
@@ -360,6 +361,21 @@ td .fp.fp-tip{position:relative}
         <button class="btn" id="conv-older" style="max-width:280px;background:var(--surface-soft);color:var(--text-2);border:1px solid var(--border);">↑ Load older messages</button>
       </div>
       <div class="hint" style="margin-top:14px;">Users only ever see their own conversation. This screen — behind the admin password — is the only place where every thread can be read.</div>
+    </div>
+
+    <div class="tab-content hidden" id="tab-cleanup">
+      <section style="max-width:820px;margin:0 auto;padding:26px;border:1px solid rgba(233,186,158,.18);border-radius:22px;background:radial-gradient(ellipse at 10% 0%,rgba(233,186,158,.12),transparent 45%),linear-gradient(145deg,#211c23,#151419);box-shadow:var(--shadow);">
+        <div style="font:9px var(--font-mono);letter-spacing:1.6px;color:#e9ba9e;text-transform:uppercase;">ACCOUNT RETIREMENT · ARPA</div>
+        <h2 style="font:400 34px/1.1 var(--font-serif);margin:12px 0;color:#fff1e9;">A careful, complete goodbye.</h2>
+        <p style="max-width:650px;color:#c9b9b8;font:13px/1.7 var(--font-body);">Arpa has been removed from the app's sign-in list and conversation map. The cleanup toolkit also targets the Firebase Authentication account, both Arpa conversation trees (including nested messages, media, presence, calls and chat settings), any Arpa-authored items in the main room, profile/presence records, login and password-change logs, and the Arpa recipient on the welcome note.</p>
+        <div style="margin:18px 0;padding:14px 16px;border:1px solid rgba(255,196,107,.2);border-radius:14px;background:rgba(255,196,107,.06);color:#e9cfaa;font:11px/1.65 var(--font-body);"><b style="color:#ffd892;">Backend action still required.</b> This static admin page cannot securely delete Firebase Auth users. Run the included Admin SDK script on a trusted machine using project-owner credentials. It starts in dry-run mode; deletion requires the explicit <code>--apply --confirm=DELETE-ARPA</code> flags. Export a backup first if you may need the conversations later.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+          <a href="purge-arpa.mjs" download style="display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;background:#f1cbbb;color:#302128;text-decoration:none;font:600 12px var(--font-body);">↓ Download cleanup script</a>
+          <a href="PURGE-ARPA.md" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid rgba(233,186,158,.2);border-radius:12px;background:rgba(255,255,255,.04);color:#efded7;text-decoration:none;font:600 12px var(--font-body);">Read runbook ↗</a>
+          <a href="SURPRISE-FIRESTORE.md" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid rgba(233,186,158,.2);border-radius:12px;background:rgba(255,255,255,.04);color:#efded7;text-decoration:none;font:600 12px var(--font-body);">Surprise rules note ↗</a>
+        </div>
+        <p style="margin-top:14px;color:#a99b9e;font:10px/1.6 var(--font-mono);">No deletion runs from this browser. The script prints a dry-run summary before any write and asks for the exact confirmation token.</p>
+      </section>
     </div>
 
     <div class="tab-content hidden" id="tab-settings">
@@ -450,8 +466,7 @@ const CFG = {
   },
   people: [
     { name: "Anik",   email: "anik@gmail.com" },
-    { name: "Nusrat", email: "nusrat@gmail.com" },
-    { name: "Arpa",   email: "arpa@gmail.com", hidden: true }
+    { name: "Nusrat", email: "nusrat@gmail.com" }
   ],
   roomId: "private-room-01"
 };
@@ -460,9 +475,7 @@ const CFG = {
    base = path segments (collection / doc / collection / …) that hold that
    thread's messages, presence, media, mediaIndex and calls. */
 const CONV_THREADS = [
-  { id: "main",        label: "Anik ↔ Nusrat", base: ["pulse_rooms", "private-room-01"] },
-  { id: "anik-arpa",   label: "Anik ↔ Arpa",   base: ["pulse_rooms", "private-room-01", "threads", "anik-arpa"] },
-  { id: "nusrat-arpa", label: "Nusrat ↔ Arpa", base: ["pulse_rooms", "private-room-01", "threads", "nusrat-arpa"] }
+  { id: "main", label: "Anik ↔ Nusrat", base: ["pulse_rooms", "private-room-01"] }
 ];
 const ADMIN_HASH = "2625353891395fde11d3bd04540503af56394084a5c171dde0a99484317531e2";
 
@@ -1105,6 +1118,7 @@ function convPlain(m) {
   if (!m) return "";
   if (m.type === "image") return "photo";
   if (m.type === "audio") return "voice note";
+  if (m.type === "surprise") return "wrapped surprise (content stays hidden)";
   if (m.type === "call") return "voice call";
   return m.text || "";
 }

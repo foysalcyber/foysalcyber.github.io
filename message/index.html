@@ -30,15 +30,8 @@
       { name: "Nusrat", email: "pseudo@hotmail.com", decoy: true },
       { name: "Anik",   email: "anik@gmail.com" },
       { name: "Nusrat", email: "nusrat@gmail.com" },
-      /* All three accounts are EQUAL now: the login screen shows no name list,
-         so an account opens only when its own password is typed.
-         (The old "hidden" flag does nothing any more and is ignored.)
-
-         IMPORTANT — every account needs its OWN password. If two accounts
-         share one password the page can only ever open the first of them.
-         "Change password" inside the app is the safe way to give everybody
-         their own password (see the notes file).                          */
-      { name: "Arpa",   email: "arpa@gmail.com" }
+      /* Only active accounts remain in the sign-in list. The local-only
+         decoy above is not connected to Firestore. */
     ],
     roomId: "private-room-01",
     /* ---------- LOCK / PRIVACY (all of it is enforced inside the page) --------
@@ -78,9 +71,7 @@
        wall             → wallpaper of that conversation (floral = the original
                           one, used by Anik↔Nusrat).                              */
     threads: [
-      { id: "main",        members: ["Anik","Nusrat"], storage: "room",   wall: "floral" },
-      { id: "anik-arpa",   members: ["Anik","Arpa"],   storage: "thread", wall: "lattice" },
-      { id: "nusrat-arpa", members: ["Nusrat","Arpa"], storage: "thread", wall: "constellation" }
+      { id: "main", members: ["Anik","Nusrat"], storage: "room", wall: "floral" }
     ]
   };
 </script>
@@ -1007,6 +998,115 @@
     #messages{scroll-behavior:auto;}
   }
 </style>
+
+<style>
+  /* Moonlit rose finishing pass: warm, gentle, and deliberately low-noise. */
+  :root{--accent:#efb8ad;--accent-soft:rgba(239,184,173,.13)}
+  .bg{background:radial-gradient(ellipse at 14% 8%,rgba(180,103,119,.18),transparent 38%),radial-gradient(ellipse at 88% 84%,rgba(116,91,151,.14),transparent 40%),linear-gradient(180deg,#0b0a10,#100d13)}
+  .login-left{background:radial-gradient(ellipse at 18% 78%,rgba(202,124,139,.15),transparent 42%),radial-gradient(ellipse at 91% 13%,rgba(229,184,161,.08),transparent 36%),#0d0b10}
+  .hero h1 i{color:#edc3b7;opacity:.96}
+  .enter-btn,.send-btn{background:linear-gradient(135deg,#f5d5ca,#e6b6a9);color:#302128}
+  .hub-intro{border-color:rgba(239,184,173,.15);background:radial-gradient(ellipse at 82% 45%,rgba(211,130,142,.16),transparent 40%),linear-gradient(125deg,rgba(45,31,42,.92),rgba(24,21,29,.94))}
+  .hub-intro h1 i{color:#f0bcae}
+  .hub-pill-romantic{border-color:rgba(239,184,173,.25)!important;background:rgba(239,184,173,.1)!important;color:#f2c9bd!important}
+  .notes-section{border-color:rgba(239,184,173,.16);background:linear-gradient(110deg,rgba(66,42,54,.58),rgba(26,22,31,.72))}
+  .quick-toggle{background:rgba(239,184,173,.12);color:#ffd0c2}
+  .quick-panel{border-color:rgba(239,184,173,.2);background:linear-gradient(120deg,#382630,#25212d)}
+  .quick-choices button:hover{border-color:rgba(239,184,173,.28);background:rgba(239,184,173,.13)}
+  .msg-row.theirs .bubble{border-color:rgba(239,184,173,.14)}
+  @media(prefers-reduced-motion:no-preference){.hub-love-art{filter:drop-shadow(0 0 20px rgba(224,143,148,.08))}}
+
+  /* Playful micro-interactions + wrapped surprise cards */
+  .msg-row .bubble.tap-spark{animation:bubble-tap-glow .46s ease-out}
+  @keyframes bubble-tap-glow{0%{box-shadow:0 0 0 0 rgba(244,171,181,0)}35%{box-shadow:0 0 0 5px rgba(244,171,181,.16),0 8px 26px rgba(221,132,153,.15)}100%{box-shadow:0 0 0 13px rgba(244,171,181,0)}}
+  .msg-row.msg-arrive{animation:message-arrive .42s cubic-bezier(.16,1,.3,1) both}
+  @keyframes message-arrive{from{opacity:0;translate:0 12px;filter:blur(3px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+  .icon-round.surprise-launch{color:#f3c2bb;border-color:rgba(239,184,173,.24);background:rgba(239,184,173,.08)}
+  .surprise-compose-back,.surprise-overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,7,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .surprise-compose-back[hidden],.surprise-overlay[hidden]{display:none}
+  .surprise-compose-card,.surprise-dialog{position:relative;width:min(100%,460px);max-height:min(92dvh,820px);overflow:auto;border:1px solid rgba(242,190,183,.2);border-radius:28px;padding:26px;background:radial-gradient(ellipse at 15% 0%,rgba(223,143,157,.15),transparent 42%),linear-gradient(150deg,#2d222d,#17151d);box-shadow:0 30px 100px rgba(0,0,0,.58);animation:surprise-card-in .38s cubic-bezier(.16,1,.3,1) both}
+  @keyframes surprise-card-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .surprise-close{position:absolute;right:16px;top:16px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:#f2e2df;cursor:pointer}
+  .surprise-kicker{color:#e8adad;font:9px var(--font-mono);letter-spacing:1.7px;text-transform:uppercase}
+  .surprise-compose-card h2,.surprise-dialog h2{margin:10px 38px 7px 0;color:#fff2ed;font:400 34px/1.04 var(--font-serif)}
+  .surprise-compose-card h2 i,.surprise-dialog h2 i{color:#f0b9b0}
+  .surprise-help{margin:0 0 18px;color:#baa9ad;font:11px/1.6 var(--font-body)}
+  .surprise-label{display:block;margin:13px 0 6px;color:#d6aaa7;font:9px var(--font-mono);letter-spacing:1.2px;text-transform:uppercase}
+  .surprise-input,.surprise-textarea{width:100%;border:1px solid rgba(242,190,183,.16);border-radius:13px;background:rgba(255,255,255,.045);color:#fff0ec;padding:11px 12px;font:13px var(--font-body);outline:none}
+  .surprise-input:focus,.surprise-textarea:focus{border-color:rgba(242,190,183,.46);box-shadow:0 0 0 3px rgba(239,184,173,.08)}
+  .surprise-textarea{min-height:100px;resize:vertical;line-height:1.5}
+  .surprise-options{display:flex;gap:8px;flex-wrap:wrap}
+  .surprise-choice{flex:1;min-width:115px;padding:10px 12px;border:1px solid rgba(242,190,183,.15);border-radius:13px;background:rgba(255,255,255,.035);color:#dfcdcc;font:12px var(--font-body);cursor:pointer;transition:all .2s}
+  .surprise-choice.active{border-color:rgba(239,184,173,.48);background:rgba(239,184,173,.13);color:#ffe4dd;box-shadow:0 0 0 3px rgba(239,184,173,.05)}
+  .surprise-label-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .surprise-photo-pick{width:100%;padding:12px;border:1px dashed rgba(242,190,183,.28);border-radius:14px;background:rgba(255,255,255,.035);color:#ead6d1;text-align:center;font:12px var(--font-body);cursor:pointer}
+  .surprise-photo-status{margin-top:8px;color:#cbb3b4;font:10px var(--font-mono)}
+  .surprise-photo-preview{display:block;max-width:100%;max-height:170px;margin:10px auto 0;border-radius:12px;object-fit:contain}.surprise-photo-preview[hidden]{display:none}
+  .surprise-private-note{margin:14px 0 0;color:#a99b9f;font:9px/1.55 var(--font-mono)}
+  .surprise-compose-actions{display:flex;gap:8px;margin-top:18px}
+  .surprise-compose-actions button{flex:1;padding:12px;border-radius:13px;border:1px solid rgba(242,190,183,.17);background:rgba(255,255,255,.05);color:#ead8d3;font:600 12px var(--font-body);cursor:pointer}
+  .surprise-compose-actions .primary{border:0;background:linear-gradient(135deg,#f6d5c9,#e8aaa8);color:#34232c}
+  .surprise-compose-actions button:disabled{opacity:.45;cursor:wait}
+  .surprise-row .bubble{width:min(88%,390px);padding:10px;background:linear-gradient(145deg,rgba(52,36,49,.96),rgba(27,24,34,.96));border-color:rgba(236,174,178,.24);overflow:visible}
+  .surprise-envelope{position:relative;width:100%;min-height:96px;display:flex;align-items:center;gap:14px;padding:15px;border:1px solid rgba(255,220,218,.15);border-radius:18px;background:linear-gradient(130deg,rgba(239,184,173,.10),rgba(255,255,255,.025));color:#faece9;text-align:left;cursor:pointer;overflow:hidden}
+  .surprise-envelope:before{content:"";position:absolute;inset:-60% auto auto -20%;width:70%;height:170%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:rotate(25deg);animation:surprise-sheen 5.2s ease-in-out infinite}
+  @keyframes surprise-sheen{0%,45%{translate:-90% 0}70%,100%{translate:190% 0}}
+  .surprise-envelope:hover .surprise-mark{animation:surprise-wiggle .65s ease-in-out}
+  @keyframes surprise-wiggle{0%,100%{rotate:0deg;scale:1}25%{rotate:-9deg;scale:1.08}55%{rotate:8deg;scale:1.08}78%{rotate:-4deg}}
+  .surprise-mark{position:relative;z-index:1;flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,rgba(246,191,180,.22),rgba(255,255,255,.06));box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.2)}
+  .surprise-envelope-copy{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:4px}.surprise-envelope-title{font:600 13px var(--font-display);color:#fff0ed}.surprise-envelope-prompt{color:#c7b3b7;font:11px/1.45 var(--font-body);overflow-wrap:anywhere}
+  .surprise-envelope-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 3px 0;color:#b6a4a7;font:9px var(--font-mono)}
+  .surprise-envelope-state{color:#e6b2ad}.surprise-remove{border:0;background:transparent;color:#b99b9e;font:10px var(--font-body);cursor:pointer}
+  .surprise-dialog{text-align:center;overflow:hidden}
+  .surprise-dialog .surprise-kicker{display:block;margin-top:5px}
+  .surprise-dialog h2{margin:12px 0 8px}
+  .surprise-question{max-width:350px;margin:0 auto;color:#ead6d2;font:15px/1.55 var(--font-body);white-space:pre-wrap;overflow-wrap:anywhere}
+  .surprise-gate-art{position:relative;width:114px;height:106px;margin:8px auto 8px;display:grid;place-items:center;filter:drop-shadow(0 10px 18px rgba(222,130,149,.25));animation:gate-float 2.7s ease-in-out infinite}
+  @keyframes gate-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  .surprise-actions{position:relative;height:62px;margin:22px 0 0}
+  .surprise-actions button{position:absolute;top:0;width:47%;height:46px;border:0;border-radius:100px;font:600 12px var(--font-body);cursor:pointer;transition:left .22s cubic-bezier(.2,.85,.25,1),top .22s cubic-bezier(.2,.85,.25,1),transform .18s,box-shadow .18s}
+  .surprise-yes{left:0;background:linear-gradient(135deg,#f6d4c7,#eaa8ac);color:#38252d;box-shadow:0 8px 24px rgba(223,151,157,.18)}.surprise-yes:hover{transform:translateY(-2px);box-shadow:0 11px 28px rgba(223,151,157,.28)}
+  .surprise-no{left:53%;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.1)!important;color:#d7c6c7}
+  .surprise-reveal-art{position:relative;width:150px;height:116px;margin:0 auto 4px;display:grid;place-items:center;animation:surprise-open .8s cubic-bezier(.15,1.4,.3,1) both}
+  @keyframes surprise-open{0%{opacity:0;transform:scale(.2) rotate(-22deg)}65%{opacity:1;transform:scale(1.18) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+  .surprise-reveal-art:before,.surprise-reveal-art:after{content:"✦";position:absolute;color:#f6c5b7;font-size:20px;animation:twinkle 1.1s ease-in-out infinite alternate}.surprise-reveal-art:before{left:12px;top:14px}.surprise-reveal-art:after{right:8px;bottom:12px;animation-delay:.35s}
+  @keyframes twinkle{from{opacity:.3;scale:.65;rotate:-16deg}to{opacity:1;scale:1.2;rotate:18deg}}
+  .surprise-reveal-content{max-width:380px;margin:12px auto 0;padding:16px;border:1px solid rgba(239,184,173,.17);border-radius:17px;background:rgba(255,255,255,.045);color:#fff0ec;font:14px/1.65 var(--font-body);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;animation:surprise-content-in .55s .16s both}
+  @keyframes surprise-content-in{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  .surprise-reveal-photo{display:block;max-width:100%;max-height:45dvh;margin:0 auto;border-radius:12px;object-fit:contain;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+  .surprise-reveal-content:has(.surprise-reveal-photo){padding:8px}
+  .surprise-signoff{margin-top:14px;color:#d9aaa9;font:italic 15px var(--font-serif)}
+  .surprise-sender-toast{position:fixed;inset:0;z-index:122;display:grid;place-items:center;padding:20px;background:rgba(9,7,13,.54);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:toast-fade .35s both}
+  .surprise-sender-toast[hidden]{display:none}
+  @keyframes toast-fade{from{opacity:0}to{opacity:1}}
+  .surprise-sender-card{width:min(100%,360px);padding:27px 23px;text-align:center;border:1px solid rgba(242,190,183,.22);border-radius:27px;background:radial-gradient(ellipse at 50% 0%,rgba(238,171,178,.18),transparent 52%),linear-gradient(145deg,#2d222d,#17151d);box-shadow:0 25px 80px rgba(0,0,0,.5);animation:surprise-card-in .45s cubic-bezier(.16,1,.3,1) both}
+  .surprise-sender-heart{display:grid;place-items:center;animation:sender-heartbeat 1s ease-in-out infinite alternate}
+  @keyframes sender-heartbeat{to{transform:scale(1.15);filter:drop-shadow(0 0 14px rgba(246,138,159,.55))}}
+  .surprise-sender-card h3{margin:11px 0 5px;color:#fff0eb;font:400 29px/1 var(--font-serif)}.surprise-sender-card p{color:#cbb7b9;font:12px/1.55 var(--font-body)}
+  @media(max-width:430px){.surprise-compose-card,.surprise-dialog{padding:22px 18px;border-radius:23px}.surprise-label-grid{gap:7px}.surprise-envelope{min-height:84px;padding:12px}.surprise-mark{flex-basis:47px;width:47px;height:47px}.surprise-actions{margin-top:16px}}
+  @media(prefers-reduced-motion:reduce){.surprise-envelope:before,.surprise-mark,.surprise-gate-art,.surprise-reveal-art,.surprise-sender-heart{animation:none!important}.msg-row.msg-arrive{animation:none!important}}
+  /* Keep the composer inside its card at every viewport width. */
+  .composer{width:100%;min-width:0}
+  .composer-row{width:100%;min-width:0;gap:5px}
+  .composer-row>.icon-round,.composer-row>.emoji-toggle,.composer-row>.send-btn{flex:0 0 auto}
+  .pill{min-width:0;flex:1 1 0}
+  #msg-input{min-width:0;width:100%}
+  .composer-tools{min-width:0}
+  .composer-hint{min-width:0;flex:1;text-align:center}
+  .surprise-tools-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border:1px solid rgba(239,184,173,.22);border-radius:100px;background:rgba(239,184,173,.08);color:#f1c7bd;font:10px var(--font-body);cursor:pointer;white-space:nowrap}
+  .surprise-tools-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .surprise-tools-btn:hover{background:rgba(239,184,173,.15);border-color:rgba(239,184,173,.4)}
+  .wrapper-choice{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:66px;padding:9px 12px}
+  .wrapper-choice-art{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(239,184,173,.15),rgba(255,255,255,.035));box-shadow:inset 0 1px rgba(255,255,255,.08)}
+  .wrapper-choice-art svg{width:32px;height:32px;fill:rgba(241,197,185,.1);stroke:#efb8ad;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .surprise-mark svg{width:34px;height:34px;fill:rgba(241,197,185,.09);stroke:#f1c2b6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .surprise-gate-art svg{width:82px;height:82px;fill:rgba(241,197,185,.09);stroke:#f3c6bb;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .surprise-reveal-art svg{width:94px;height:94px;fill:rgba(241,197,185,.1);stroke:#ffd5cb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 8px 24px rgba(224,143,148,.22))}
+  .surprise-sender-heart svg{width:58px;height:58px;fill:rgba(241,197,185,.12);stroke:#f2c1b7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:430px){.composer-row{gap:4px}.composer-row>.icon-round,.composer-row>.emoji-toggle{width:30px;height:30px}.send-btn{width:34px;height:34px}.composer{padding:7px}.composer-tools{gap:5px}.composer-hint{display:none}.surprise-tools-btn{padding:6px 8px;font-size:9px}.wrapper-choice{min-width:0;gap:7px;padding:8px}.wrapper-choice-art{width:36px;height:36px}}
+  @media(max-width:350px){.emoji-toggle{display:none}.surprise-tools-btn span{font-size:0}.surprise-tools-btn span:after{content:"Card";font-size:9px}}
+
+</style>
 </head>
 <body>
 <div class="bg"></div>
@@ -1113,7 +1213,7 @@
 <div class="app">
   <div id="login-screen">
     <div class="login-card">
-      <div class="login-left"><div><div class="brand-top"><div class="mark">P</div><div class="brand-name">PULSE</div><span class="brand-tag">PRIVATE</span></div><div class="hero"><h1>A quiet room<br><i>just for us</i></h1></div></div></div>
+      <div class="login-left"><div><div class="brand-top"><div class="mark">P</div><div class="brand-name">PULSE</div><span class="brand-tag">PRIVATE</span></div><div class="hero"><h1>A little room<br><i>just for us</i></h1></div></div></div>
       <div class="login-right"><div class="eyebrow">Secure entry</div><div class="form-title">Welcome back</div><div class="lock-notice" id="lock-notice" hidden></div><label class="field-label" for="password-input">Password</label><div class="input-wrap"><input type="password" id="password-input" placeholder="••••••••" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" name="pulse-key" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" /><button class="toggle-visibility" id="toggle-visibility" type="button" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="enter-btn" id="enter-btn" disabled><span>Enter Channel</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button><div class="login-error" id="login-error" role="alert"></div></div>
     </div>
   </div>
@@ -1136,13 +1236,13 @@
           <span class="hub-glow-orb orb-2"></span>
         </div>
         <div class="hub-intro-content">
-          <div class="hub-kicker"><span class="hub-kicker-dot"></span> JUST THE TWO OF US</div>
+          <div class="hub-kicker"><span class="hub-kicker-dot"></span> JUST OUR LITTLE UNIVERSE</div>
           <h1>Closer, <i>always.</i></h1>
-          <p>Our little universe, just for you and me.</p>
+          <p>A little hello, a shared secret, and a thousand reasons to smile.</p>
           <div class="hub-discover">
             <span class="hub-pill">↗ &nbsp;Swipe to reply</span>
             <span class="hub-pill">⌕ &nbsp;Find memories</span>
-            <span class="hub-pill hub-pill-romantic">♡ &nbsp;Forever ours</span>
+            <span class="hub-pill hub-pill-romantic">♡ &nbsp;Our kind of magic</span>
           </div>
         </div>
         <div class="hub-love-art" aria-hidden="true">
@@ -1239,8 +1339,8 @@
       </div>
 
       <div class="composer">
-        <div class="composer-tools"><button type="button" id="quick-toggle" class="quick-toggle" aria-expanded="false" aria-controls="quick-panel"><span>✦</span> Little notes</button><span class="composer-hint" id="composer-nickname">A little thought goes a long way</span></div>
-        <div class="quick-panel" id="quick-panel" hidden><div class="quick-heading"><span>A LITTLE INSPIRATION</span><small>Tap to add · edit before sending</small></div><div class="quick-choices"><button type="button" class="quick-general" data-quick="Thinking of you 🤍">Thinking of you 🤍</button><button type="button" class="quick-general" data-quick="How was your day? ✨">How was your day? ✨</button><button type="button" class="quick-general" data-quick="Can we talk when you're free?">Let's talk ☎</button><button type="button" class="quick-general" data-quick="Good night, sleep well 🌙">Good night 🌙</button><button type="button" class="quick-romantic" hidden data-quick="You have a way of making even ordinary days feel special. 🤍">My favorite thought 🤍</button><button type="button" class="quick-romantic" hidden data-quick="No matter how my day goes, hearing from you makes it better. ✨">You make my day ✨</button><button type="button" class="quick-romantic" hidden data-quick="With you, even the quiet moments feel like home. 🌸">Feels like home 🌸</button><button type="button" class="quick-romantic" hidden data-quick="I wish I could be right beside you today. Missing you. 🥺">Missing you 🥺</button><button type="button" class="quick-romantic" hidden data-quick="Good night, my favorite person. I hope your dreams are as lovely as you. 🌙">Good night, love 🌙</button><button type="button" class="quick-romantic" hidden data-quick="Your smile is still one of my favorite things in the world. 💗">Your smile 💗</button></div></div>
+        <div class="composer-tools"><button type="button" id="quick-toggle" class="quick-toggle" aria-expanded="false" aria-controls="quick-panel"><span>✦</span> Tiny love notes</button><span class="composer-hint" id="composer-nickname">A little thought goes a long way</span><button type="button" class="surprise-tools-btn" id="surprise-open" title="Create a custom surprise card" aria-label="Create a custom surprise card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z"/></svg><span>Surprise card</span></button></div>
+        <div class="quick-panel" id="quick-panel" hidden><div class="quick-heading"><span>A LITTLE FLIRTING</span><small>Tap to add · make it yours</small></div><div class="quick-choices"><button type="button" class="quick-general" data-quick="Thinking of you 🤍">Thinking of you 🤍</button><button type="button" class="quick-general" data-quick="How was your day? ✨">How was your day? ✨</button><button type="button" class="quick-general" data-quick="Can we talk when you're free?">Let's talk ☎</button><button type="button" class="quick-general" data-quick="Good night, sleep well 🌙">Good night 🌙</button><button type="button" class="quick-romantic" hidden data-quick="I was going to be productive… then I thought of you again 🙄💗">You distracted me 🙄</button><button type="button" class="quick-romantic" hidden data-quick="Official complaint: you are far too easy to miss. Please report to my inbox 🥺">A tiny complaint 🥺</button><button type="button" class="quick-romantic" hidden data-quick="Important question: when are you letting me steal a little of your time? 😌">One serious question 😌</button><button type="button" class="quick-romantic" hidden data-quick="Stop being this adorable, I have things to do 😤💗">Please behave 😤</button><button type="button" class="quick-romantic" hidden data-quick="I had a clever line ready… then you smiled and I forgot it. 🌸">You win again 🌸</button><button type="button" class="quick-romantic" hidden data-quick="Good night, favourite human. Dream of something lovely… preferably me 🌙">Good night, favourite 🌙</button></div></div>
         <div class="record-status" id="record-status" hidden role="status"><span class="record-dot"></span><span>Recording voice</span><b id="record-time">0:00</b><small>Tap mic to send</small></div>
         <div class="reply-preview" id="reply-preview"><div class="rp-text" id="reply-preview-text"></div><button id="reply-cancel" aria-label="Cancel reply">✕</button></div>
         <div class="emoji-pop" id="emoji-pop"></div>
@@ -1255,6 +1355,60 @@
       </div>
     </div>
   </div>
+</div>
+
+<!-- Wrapped surprise composer: a playful reveal, not a security boundary. -->
+<div class="surprise-compose-back" id="surprise-compose-back" role="dialog" aria-modal="true" aria-labelledby="surprise-compose-title" hidden>
+  <section class="surprise-compose-card">
+    <button type="button" class="surprise-close" id="surprise-compose-close" aria-label="Close">✕</button>
+    <div class="surprise-kicker">A LITTLE SECRET · JUST FOR THEM</div>
+    <h2 id="surprise-compose-title">Wrap a <i>surprise.</i></h2>
+    <p class="surprise-help">Choose the little wrapper, write the question, then tuck a note or photo inside.</p>
+    <span class="surprise-label">Choose a wrapper</span>
+    <div class="surprise-options" id="surprise-style-options">
+      <button type="button" class="surprise-choice wrapper-choice active" data-style="gift"><span class="wrapper-choice-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25h40v30H12zM9 18h46v9H9zM31 18v37M31 18c-11 0-15-3-13-8 2-5 11-1 13 8Zm2 0c11 0 15-3 13-8-2-5-11-1-13 8Z"/></svg></span><span>Gift box</span></button>
+      <button type="button" class="surprise-choice wrapper-choice" data-style="heart"><span class="wrapper-choice-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S9 40 9 24c0-8 5-13 12-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 12 5 12 13 0 16-23 30-23 30Z"/></svg></span><span>Love heart</span></button>
+    </div>
+    <label class="surprise-label" for="surprise-question-input">The question they see</label>
+    <input class="surprise-input" id="surprise-question-input" maxlength="140" value="Will you open my little surprise?" placeholder="Ask them something sweet…">
+    <div class="surprise-label-grid">
+      <div><label class="surprise-label" for="surprise-yes-input">Positive option</label><input class="surprise-input" id="surprise-yes-input" maxlength="28" value="Open it"></div>
+      <div><label class="surprise-label" for="surprise-no-input">The runaway option</label><input class="surprise-input" id="surprise-no-input" maxlength="28" value="Not now"></div>
+    </div>
+    <span class="surprise-label">Hide inside</span>
+    <div class="surprise-options" id="surprise-kind-options">
+      <button type="button" class="surprise-choice active" data-kind="text">💌 &nbsp;A message</button>
+      <button type="button" class="surprise-choice" data-kind="image">📷 &nbsp;A photo</button>
+    </div>
+    <div id="surprise-text-wrap"><label class="surprise-label" for="surprise-content-input">The hidden message</label><textarea class="surprise-textarea" id="surprise-content-input" maxlength="1200" placeholder="Write the note they’ll uncover…"></textarea></div>
+    <div id="surprise-image-wrap" hidden><span class="surprise-label">The hidden photo</span><input type="file" id="surprise-file-input" accept="image/*" hidden><button type="button" class="surprise-photo-pick" id="surprise-photo-pick">Choose a photo to tuck inside</button><div class="surprise-photo-status" id="surprise-photo-status">No photo chosen yet</div><img class="surprise-photo-preview" id="surprise-photo-preview" alt="Selected surprise preview" hidden></div>
+    <p class="surprise-private-note">A playful reveal only — the hidden content is still stored in the chat database, not end-to-end encrypted.</p>
+    <div class="surprise-compose-actions"><button type="button" id="surprise-compose-cancel">Not yet</button><button type="button" class="primary" id="surprise-compose-send">Wrap &amp; send ✨</button></div>
+  </section>
+</div>
+<div class="surprise-overlay" id="surprise-gate-back" role="dialog" aria-modal="true" aria-labelledby="surprise-gate-title" hidden>
+  <section class="surprise-dialog">
+    <button type="button" class="surprise-close" id="surprise-gate-close" aria-label="Close">✕</button>
+    <div class="surprise-gate-art" id="surprise-gate-art" aria-hidden="true"></div>
+    <span class="surprise-kicker">SOMETHING SWEET IS WAITING</span>
+    <h2 id="surprise-gate-title">A little <i>surprise.</i></h2>
+    <p class="surprise-question" id="surprise-gate-question"></p>
+    <div class="surprise-actions" id="surprise-gate-actions"><button type="button" class="surprise-yes" id="surprise-gate-yes"></button><button type="button" class="surprise-no" id="surprise-gate-no"></button></div>
+  </section>
+</div>
+<div class="surprise-overlay" id="surprise-reveal-back" role="dialog" aria-modal="true" aria-labelledby="surprise-reveal-title" hidden>
+  <section class="surprise-dialog">
+    <button type="button" class="surprise-close" id="surprise-reveal-close" aria-label="Close">✕</button>
+    <div class="surprise-reveal-art" id="surprise-reveal-art" aria-hidden="true"></div>
+    <span class="surprise-kicker">UNWRAPPED WITH LOVE</span>
+    <h2 id="surprise-reveal-title">Just for <i>you.</i></h2>
+    <div class="surprise-reveal-content" id="surprise-reveal-content"></div>
+    <div class="surprise-signoff" id="surprise-signoff"></div>
+    <div class="surprise-compose-actions"><button type="button" class="primary" id="surprise-reveal-done">Close card</button></div>
+  </section>
+</div>
+<div class="surprise-sender-toast" id="surprise-sender-toast" role="status" aria-live="polite" hidden>
+  <section class="surprise-sender-card"><span class="surprise-sender-heart" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 54S9 40 9 24c0-8 5-13 12-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 12 5 12 13 0 16-23 30-23 30Z"/><path d="M20 27h24v17H20zM20 28l12 9 12-9"/></svg></span><h3 id="surprise-sender-title">Your surprise was opened!</h3><p id="surprise-sender-copy">Someone opened the little thing you sent.</p></section>
 </div>
 
 <!-- welcome message modal (text set from the admin panel) -->
@@ -1313,7 +1467,7 @@ const ONLINE_WINDOW = 70000; // how long a heartbeat stays "online" (survives a 
 let me=null, partner=null, db, auth, replyTo=null, editId=null;
 let decoyMode=false;
 let activeThread=null, myThreads=[];   /* which conversation is on screen — see APP_CONFIG.threads */
-let presenceTimer=null, unsubMessages=null, unsubPresence=null, typingTimer=null;
+let presenceTimer=null, unsubMessages=null, unsubPresence=null, typingTimer=null, unsubActiveSurpriseEvents=null;
 let unseenWhileHidden=0; const originalTitle=document.title;
 let welcomeMessageText="";   // admin-set welcome text, fetched on login
 
@@ -1851,6 +2005,7 @@ document.querySelectorAll(".pw-eye").forEach(b=>b.addEventListener("click",()=>{
 
 function teardown(){
   if(decoyMode){ removeDecoyScreens(); return; }
+  try{surpriseComposer.hidden=true;surpriseGate.hidden=true;surpriseReveal.hidden=true;$("surprise-sender-toast").hidden=true;activeSurprise=null;clearSurpriseDraft();}catch(e){}
   try{if(nicknameUnsub){nicknameUnsub();nicknameUnsub=null;}}catch(e){}
   // Do not keep recording or send audio after the privacy lock.
   try{ if(mediaRecorder && mediaRecorder.state!=="inactive"){ mediaRecorder.onstop=null; mediaRecorder.stop(); } }catch(e){}
@@ -1859,6 +2014,7 @@ function teardown(){
   typingClear();
   presenceStopBeat();
   if(unsubMessages){ try{unsubMessages();}catch(e){} unsubMessages=null; }
+  if(unsubActiveSurpriseEvents){ try{unsubActiveSurpriseEvents();}catch(e){} unsubActiveSurpriseEvents=null; }
   if(unsubPresence){ try{unsubPresence();}catch(e){} unsubPresence=null; }
   if(incomingUnsub){ try{incomingUnsub();}catch(e){} incomingUnsub=null; }
   stopThreadWatchers();
@@ -2258,6 +2414,7 @@ function hubPreview(m){
   if(!m) return "";
   if(m.type==="image") return "Photo";
   if(m.type==="audio") return "Voice note";
+  if(m.type==="surprise") return m.openedAt ? "A little card was opened" : "A wrapped card is waiting";
   if(m.type==="call") return "Voice call";
   return m.text||"";
 }
@@ -2286,6 +2443,7 @@ function startThreadWatchers(){
     hubData.set(t.id,rec);
     hubUnsubs.set(t.id+"|msgs",onSnapshot(query(threadMessagesCol(t),orderBy("ts","desc"),fbLimit(20)),snap=>{
       const docs=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+      docs.forEach(m=>maybeCelebrateSurpriseOpen(m.id,m,t));
       rec.last=docs[0]||null;
       rec.unread=docs.filter(m=>m.sender!==me && !((m.seenBy||[]).includes(me))).length;
       /* A message that arrives while you are browsing the hub still pings */
@@ -2306,6 +2464,7 @@ function startThreadWatchers(){
       renderHub();
     },()=>{}));
     hubUnsubs.set(t.id+"|nicks",onSnapshot(nicknamesRef(t),snap=>{rec.nicknames=(snap.data()||{}).nicknames||{}; renderHub();},err=>console.error("Nickname listener:",err)));
+    hubUnsubs.set(t.id+"|surprises",watchSurpriseEvents(t));
     /* Incoming call while on the hub → jump into that conversation, where the
        regular call listener picks the ringing call up and rings for real. */
     hubUnsubs.set(t.id+"|calls",onSnapshot(query(callsColOf(t)),snap=>{
@@ -2477,6 +2636,7 @@ function openChat(t){
   cancelReply(); cancelEdit(); msgInput.value=conversationDrafts.get(t.id)||""; autoGrow(); sendBtn.disabled=!msgInput.value.trim();
   $("quick-panel").hidden=true; $("quick-toggle").setAttribute("aria-expanded","false");
   initPresence(); initMessages(); listenIncoming();
+  unsubActiveSurpriseEvents=watchSurpriseEvents(t);
   getDoc(roomRef()).catch(()=>{});      // warm the connection right after entering
   sweepCalls();                         // drop stale call docs left by crashed tabs
   scrollToBottom();
@@ -2499,9 +2659,11 @@ function showHub(){
    running on purpose — you stay reachable in all your chats from the hub. */
 function resetThreadState(){
   closeMessageMenu();
+  surpriseComposer.hidden=true; surpriseGate.hidden=true; surpriseReveal.hidden=true; activeSurprise=null; clearSurpriseDraft();
   if(nicknameUnsub){nicknameUnsub();nicknameUnsub=null;} activeNicknames={}; currentPeerProfile=null; $("nickname-back").hidden=true; $("nickname-form").textContent="";
   typingClear();
   if(unsubMessages){ try{unsubMessages();}catch(e){} unsubMessages=null; }
+  if(unsubActiveSurpriseEvents){ try{unsubActiveSurpriseEvents();}catch(e){} unsubActiveSurpriseEvents=null; }
   if(unsubPresence){ try{unsubPresence();}catch(e){} unsubPresence=null; }
   if(incomingUnsub){ try{incomingUnsub();}catch(e){} incomingUnsub=null; }
   if(syncStallTimer){ clearTimeout(syncStallTimer); syncStallTimer=null; }
@@ -2840,6 +3002,8 @@ function initMessages(){
         dataById.set(id,data);
         const row=buildRow(id,data);
         rowById.set(id,row); msgList.appendChild(row); structural=true;
+        if(!change.doc.metadata.fromCache){row.classList.add("msg-arrive");setTimeout(()=>row.classList.remove("msg-arrive"),500);}
+        maybeCelebrateSurpriseOpen(id,data,activeThread);
         if(data.sender===partner && data.type!=="call" && !change.doc.metadata.hasPendingWrites){
           newIncoming++; lastIncomingText = data.text || (data.type==="image"?"a photo":"a voice message");
         }
@@ -3228,8 +3392,73 @@ function buildNicknameEventRow(id,data){
   notice.append(icon,text,time); row.append(notice);
   row._text=(data.text||"").toLowerCase(); return row;
 }
+function surpriseWrapperSvg(style){
+  if(style==="heart") return '<svg viewBox="0 0 64 64" focusable="false"><path d="M32 54S9 40 9 24c0-8 5-13 12-13 5 0 9 3 11 7 2-4 6-7 11-7 7 0 12 5 12 13 0 16-23 30-23 30Z"/><path d="M22 31c4 4 8 6 10 6s6-2 10-6"/></svg>';
+  return '<svg viewBox="0 0 64 64" focusable="false"><path d="M12 25h40v30H12zM9 18h46v9H9zM31 18v37M31 18c-11 0-15-3-13-8 2-5 11-1 13 8Zm2 0c11 0 15-3 13-8-2-5-11-1-13 8Z"/></svg>';
+}
+function renderSurpriseRow(row,id,data){
+  const opened=!!data.openedAt;
+  const title=row.querySelector(".surprise-envelope-title");
+  const prompt=row.querySelector(".surprise-envelope-prompt");
+  const state=row.querySelector(".surprise-envelope-state");
+  const icon=row.querySelector(".surprise-mark");
+  if(title) title.textContent=data.sender===me?(opened?"They opened your card":"You sent a little surprise"):(opened?"You opened this card":"A little surprise for you");
+  if(prompt) prompt.textContent=data.surprisePrompt||"A little something is tucked inside…";
+  if(state) state.textContent=opened?(data.sender===me?"Opened with love":"Tap to revisit"):(data.sender===me?"Waiting to be opened":"Tap to peek");
+  if(icon) icon.innerHTML=surpriseWrapperSvg(data.surpriseStyle);
+  row._text=(data.surprisePrompt||"wrapped surprise").toLowerCase();
+}
+function buildSurpriseRow(id,data){
+  const row=document.createElement("div");
+  const mine=data.sender===me;
+  row.className=`msg-row surprise-row ${mine?"mine":"theirs"}`; row.dataset.id=id; row._ts=tsOf(data); row._isSurprise=true;
+  const bubble=document.createElement("div"); bubble.className="bubble"; row._bubble=bubble;
+  const envelope=document.createElement("button"); envelope.type="button"; envelope.className="surprise-envelope";
+  envelope.setAttribute("aria-label",mine?"Open your sent surprise preview":"Open a wrapped surprise");
+  const mark=document.createElement("span"); mark.className="surprise-mark"; mark.setAttribute("aria-hidden","true"); mark.innerHTML=surpriseWrapperSvg(data.surpriseStyle);
+  const copy=document.createElement("span"); copy.className="surprise-envelope-copy";
+  const title=document.createElement("span"); title.className="surprise-envelope-title";
+  const prompt=document.createElement("span"); prompt.className="surprise-envelope-prompt";
+  copy.append(title,prompt); envelope.append(mark,copy);
+  envelope.addEventListener("click",()=>openSurpriseCard(id));
+  const foot=document.createElement("div"); foot.className="surprise-envelope-foot";
+  const when=document.createElement("span"); when.textContent=fmtTime(tsOf(data));
+  const state=document.createElement("span"); state.className="surprise-envelope-state";
+  foot.append(when,state);
+  if(mine){
+    const remove=document.createElement("button"); remove.type="button"; remove.className="surprise-remove"; remove.textContent="Remove";
+    remove.onclick=e=>{e.stopPropagation(); removeSurpriseMessage(id,data);}; foot.appendChild(remove);
+  }
+  bubble.append(envelope,foot); row.appendChild(bubble);
+  renderSurpriseRow(row,id,data);
+  return row;
+}
+async function removeSurpriseMessage(id,data){
+  const ok=await showModal({title:"Remove this wrapped surprise?",message:"The card and anything tucked inside it will disappear for both of you.",confirmText:"Remove",danger:true,icon:ICON_TRASH});
+  if(!ok) return;
+  const thread=activeThread;
+  if(!thread){toast("Open the conversation again, then remove the card.");return;}
+  const base=threadBase(thread);
+  try{
+    // Delete the owner-authored message first. A missing/denied receipt document
+    // must not block the card itself from being removed.
+    await deleteDoc(doc(db,...base,"messages",id));
+    if(data.surpriseKind==="image"){
+      try{await deleteDoc(doc(db,...base,"media",data.surpriseMediaId||id));}
+      catch(mediaErr){console.warn("Surprise media cleanup is pending:",mediaErr);}
+    }
+    try{
+      const eventRef=doc(db,...base,"surpriseOpens",id), eventSnap=await getDoc(eventRef);
+      if(eventSnap.exists()) await deleteDoc(eventRef);
+    }catch(eventErr){console.warn("Surprise receipt cleanup is pending:",eventErr);}
+    mediaCache.delete(data.surpriseMediaId||id);
+    toast("Surprise card removed");
+  }catch(e){console.error("Surprise delete failed:",e);toast("Couldn't remove the card. Check Firestore delete permissions.");}
+}
+
 function buildRow(id,data){
   const ts=tsOf(data);
+  if(data.type==="surprise") return buildSurpriseRow(id,data);
   if(data.type==="call") return buildCallRow(id,data);
   if(data.type==="nickname_change") return buildNicknameEventRow(id,data);
   const mine=data.sender===me;
@@ -3239,11 +3468,12 @@ function buildRow(id,data){
   row._ts=ts;
 
   const bubble=document.createElement("div"); bubble.className="bubble"; row._bubble=bubble;
+  bubble.addEventListener("pointerdown",()=>{bubble.classList.remove("tap-spark"); void bubble.offsetWidth; bubble.classList.add("tap-spark"); setTimeout(()=>bubble.classList.remove("tap-spark"),520);},{passive:true});
 
   if(data.replyTo){
     const q=document.createElement("div"); q.className="reply-quote";
     const b=document.createElement("b"); b.textContent=data.replyTo.sender||"";   // A2
-    const t=document.createTextNode(data.replyTo.text || (data.replyTo.type==="image"?"Photo":"Voice"));
+    const t=document.createTextNode(data.replyTo.text || (data.replyTo.type==="image"?"Photo":data.replyTo.type==="surprise"?"Wrapped surprise":"Voice"));
     q.append(b,t);
     q.onclick=(e)=>{
       e.stopPropagation();
@@ -3395,6 +3625,8 @@ function buildRow(id,data){
         if(data.type==="image" || data.type==="audio"){
           batch.delete(doc(db,...threadBase(thread),"mediaIndex",id));
           batch.delete(doc(db,...threadBase(thread),"media",data.fullId||id));
+        } else if(data.type==="surprise" && data.surpriseKind==="image"){
+          batch.delete(doc(db,...threadBase(thread),"media",data.surpriseMediaId||id));
         }
         await batch.commit();
         mediaCache.delete(data.fullId||id);
@@ -3419,6 +3651,7 @@ function buildRow(id,data){
 
 function updateRow(id,data){
   const row=rowById.get(id); if(!row) return;
+  if(row._isSurprise){ renderSurpriseRow(row,id,data); maybeCelebrateSurpriseOpen(id,data,activeThread); return; }
   if(row._isCall){ if(data.type==="call") renderCallContent(row,data); return; }
   if(row._isNicknameEvent){ const time=row.querySelector(".nickname-notice-time"); if(time) time.textContent=fmtTime(tsOf(data)); return; }
   if(row._ticksEl) setTickState(row._ticksEl,!!(data.seenBy||[]).includes(partner));
@@ -3530,6 +3763,189 @@ async function sendMessage(){
   try{ await addDoc(messagesCol(),payload); }
   catch(e){ console.error(e); toast("Couldn't send message"); }
 }
+// Wrapped surprises: sender chooses the wrapper, prompt, two labels and private payload.
+const surpriseComposer=$("surprise-compose-back");
+const surpriseGate=$("surprise-gate-back");
+const surpriseReveal=$("surprise-reveal-back");
+let surpriseKind="text", surpriseStyle="gift", surpriseFile=null, surpriseBusy=false, activeSurprise=null;
+function setSurpriseMode(kind){
+  surpriseKind=kind;
+  document.querySelectorAll("#surprise-kind-options [data-kind]").forEach(b=>b.classList.toggle("active",b.dataset.kind===kind));
+  $("surprise-text-wrap").hidden=kind!=="text"; $("surprise-image-wrap").hidden=kind!=="image";
+}
+function setSurpriseStyle(style){
+  surpriseStyle=style;
+  document.querySelectorAll("#surprise-style-options [data-style]").forEach(b=>b.classList.toggle("active",b.dataset.style===style));
+}
+function resetSurprisePhoto(){
+  if($("surprise-photo-preview").src.startsWith("blob:")) URL.revokeObjectURL($("surprise-photo-preview").src);
+  surpriseFile=null; $("surprise-file-input").value=""; $("surprise-photo-preview").removeAttribute("src"); $("surprise-photo-preview").hidden=true; $("surprise-photo-status").textContent="No photo chosen yet";
+}
+function clearSurpriseDraft(){
+  try{
+    resetSurprisePhoto(); $("surprise-content-input").value="";
+    $("surprise-question-input").value="Will you open my little surprise?";
+    $("surprise-yes-input").value="Open it"; $("surprise-no-input").value="Not now";
+    setSurpriseMode("text"); setSurpriseStyle("gift");
+  }catch(e){}
+}
+function openSurpriseComposer(){
+  if(locked || !me || !activeThread){toast("Open a conversation first");return;}
+  surpriseBusy=false; $("surprise-compose-send").disabled=false; $("surprise-compose-send").textContent="Wrap & send ✨";
+  surpriseComposer.hidden=false; setTimeout(()=>$("surprise-question-input").focus(),80);
+}
+function closeSurpriseComposer(){surpriseComposer.hidden=true;}
+$("surprise-open").addEventListener("click",openSurpriseComposer);
+$("surprise-compose-close").addEventListener("click",closeSurpriseComposer);
+$("surprise-compose-cancel").addEventListener("click",closeSurpriseComposer);
+surpriseComposer.addEventListener("click",e=>{if(e.target===surpriseComposer)closeSurpriseComposer();});
+document.querySelectorAll("#surprise-style-options [data-style]").forEach(b=>b.addEventListener("click",()=>setSurpriseStyle(b.dataset.style)));
+document.querySelectorAll("#surprise-kind-options [data-kind]").forEach(b=>b.addEventListener("click",()=>setSurpriseMode(b.dataset.kind)));
+$("surprise-photo-pick").addEventListener("click",()=>$("surprise-file-input").click());
+$("surprise-file-input").addEventListener("change",()=>{
+  const file=$("surprise-file-input").files?.[0];
+  if(!file){resetSurprisePhoto();return;}
+  if(!file.type.startsWith("image/")){toast("Choose an image file");resetSurprisePhoto();return;}
+  if(file.size>18*1024*1024){toast("Choose a photo under 18 MB");resetSurprisePhoto();return;}
+  resetSurprisePhoto(); surpriseFile=file;
+  $("surprise-photo-status").textContent=file.name;
+  const preview=$("surprise-photo-preview"); preview.src=URL.createObjectURL(file); preview.hidden=false;
+});
+$("surprise-compose-send").addEventListener("click",sendSurprise);
+async function sendSurprise(){
+  if(surpriseBusy || locked || !me || !activeThread) return;
+  const question=$("surprise-question-input").value.trim();
+  const yesLabel=$("surprise-yes-input").value.trim(), noLabel=$("surprise-no-input").value.trim();
+  const secret=$("surprise-content-input").value.trim();
+  if(!question || !yesLabel || !noLabel){toast("Add the question and both choices first");return;}
+  if(surpriseKind==="text" && !secret){toast("Write the hidden note first");return;}
+  if(surpriseKind==="image" && !surpriseFile){toast("Choose the hidden photo first");return;}
+  const thread=activeThread, sender=me;
+  surpriseBusy=true; const btn=$("surprise-compose-send"); btn.disabled=true; btn.textContent="Wrapping it…";
+  const id=doc(collection(db,...threadBase(thread),"messages")).id;
+  const payload={type:"surprise",sender,ts:serverTimestamp(),seenBy:[sender],surpriseStyle,surprisePrompt:question,surpriseYesLabel:yesLabel,surpriseNoLabel:noLabel,surpriseKind};
+  try{
+    if(surpriseKind==="text") payload.surpriseText=secret;
+    else{
+      const fullPhoto=await compressImageToFit(surpriseFile);
+      if(!fullPhoto) throw new Error("That photo is too large to send.");
+      const thumb=await makeThumb(fullPhoto,360,.55);
+      try{
+        await setDoc(doc(db,...threadBase(thread),"media",id),{data:fullPhoto,sender,ts:serverTimestamp(),wrapped:true});
+        payload.surpriseMediaId=id; payload.surpriseThumbData=thumb;
+      }catch(mediaErr){payload.surpriseMediaData=fullPhoto;}
+    }
+    await setDoc(doc(db,...threadBase(thread),"messages",id),payload);
+    closeSurpriseComposer(); resetSurprisePhoto();
+    clearSurpriseDraft();
+    toast("A little surprise is on its way 💌");
+    scrollToBottom(true);
+  }catch(e){
+    console.error("Surprise send failed:",e);
+    if(payload.surpriseMediaId) deleteDoc(doc(db,...threadBase(thread),"media",payload.surpriseMediaId)).catch(()=>{});
+    toast(e?.message||"Couldn't send that surprise");
+  }finally{surpriseBusy=false;btn.disabled=false;btn.textContent="Wrap & send ✨";}
+}
+
+function openSurpriseCard(id){
+  const data=dataById.get(id); if(!data || data.type!=="surprise") return;
+  activeSurprise={id,data,thread:activeThread};
+  if(data.sender===me){showSurpriseReveal(id,data,false);return;}
+  if(data.openedAt){showSurpriseReveal(id,data,false);return;}
+  $("surprise-gate-art").innerHTML=surpriseWrapperSvg(data.surpriseStyle);
+  $("surprise-gate-question").textContent=data.surprisePrompt||"Will you open a tiny surprise?";
+  $("surprise-gate-yes").textContent=data.surpriseYesLabel||"Open it";
+  const no=$("surprise-gate-no"); no.textContent=data.surpriseNoLabel||"Not now"; no.style.left="53%"; no.style.top="0px"; no.style.width="47%";
+  surpriseGate.hidden=false;
+}
+function dodgeSurpriseNo(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  const stage=$("surprise-gate-actions"), no=$("surprise-gate-no");
+  const maxX=Math.max(0,stage.clientWidth-no.offsetWidth), maxY=Math.max(0,stage.clientHeight-no.offsetHeight);
+  no.style.left=Math.round(Math.random()*maxX)+"px"; no.style.top=Math.round(Math.random()*maxY)+"px";
+  no.style.width=Math.min(47,Math.max(38,100*no.offsetWidth/stage.clientWidth))+"%";
+  no.animate?.([{transform:"scale(.92) rotate(-5deg)"},{transform:"scale(1.04) rotate(5deg)"},{transform:"scale(1) rotate(0)"}],{duration:260,easing:"ease-out"});
+}
+$("surprise-gate-no").addEventListener("pointerenter",dodgeSurpriseNo);
+$("surprise-gate-no").addEventListener("pointerdown",dodgeSurpriseNo);
+$("surprise-gate-no").addEventListener("click",dodgeSurpriseNo);
+$("surprise-gate-no").addEventListener("keydown",e=>{if(["Enter"," "].includes(e.key))dodgeSurpriseNo(e);});
+$("surprise-gate-yes").addEventListener("click",async()=>{
+  if(!activeSurprise || locked) return;
+  const {id,data,thread}=activeSurprise;
+  surpriseGate.hidden=true;
+  let latest={...data}, openedNow=false;
+  try{
+    const ref=doc(db,...threadBase(thread),"messages",id);
+    await runTransaction(db,async tx=>{
+      const snap=await tx.get(ref); if(!snap.exists()) throw new Error("This surprise is no longer available.");
+      const current=snap.data()||{}; latest={...current};
+      if(!current.openedAt){openedNow=true;tx.update(ref,{openedBy:me,openedAt:serverTimestamp()});latest.openedBy=me;latest.openedAt=new Date();}
+    });
+    if(openedNow){
+      try{await setDoc(doc(db,...threadBase(thread),"surpriseOpens",id),{surpriseId:id,sender:data.sender,openedBy:me,openedAt:serverTimestamp()});}
+      catch(eventErr){console.warn("Surprise-open event was not saved; the message still records the open.",eventErr);}
+    }
+  }catch(e){console.warn("Surprise open status sync failed:",e);toast("Opened here; couldn't sync the seen moment yet.");}
+  showSurpriseReveal(id,latest,true);
+});
+$("surprise-gate-close").addEventListener("click",()=>{surpriseGate.hidden=true;});
+surpriseGate.addEventListener("click",e=>{if(e.target===surpriseGate)surpriseGate.hidden=true;});
+async function showSurpriseReveal(id,data,recipientOpen){
+  surpriseGate.hidden=true;
+  const content=$("surprise-reveal-content"), art=$("surprise-reveal-art"); content.textContent="";
+  art.innerHTML=surpriseWrapperSvg(data.surpriseStyle);
+  $("surprise-reveal-title").innerHTML=data.sender===me?"Your little <i>surprise.</i>":"Just for <i>you.</i>";
+  $("surprise-signoff").textContent=data.sender===me?"A preview of your own surprise":"with love, "+(data.sender||"");
+  surpriseReveal.hidden=false;
+  if(data.surpriseKind==="image"){
+    const img=document.createElement("img"); img.className="surprise-reveal-photo"; img.alt="A photo hidden inside a surprise"; img.src=data.surpriseThumbData||data.surpriseMediaData||""; content.appendChild(img);
+    const mediaId=data.surpriseMediaId;
+    if(mediaId){const full=await getMediaData(mediaId);if(full)img.src=full;}
+  }else{
+    const note=document.createElement("div"); note.textContent=data.surpriseText||""; content.appendChild(note);
+  }
+}
+function closeSurpriseReveal(){surpriseReveal.hidden=true;activeSurprise=null;}
+$("surprise-reveal-close").addEventListener("click",closeSurpriseReveal);
+$("surprise-reveal-done").addEventListener("click",closeSurpriseReveal);
+surpriseReveal.addEventListener("click",e=>{if(e.target===surpriseReveal)closeSurpriseReveal();});
+
+let surpriseToastQueue=[], surpriseToastBusy=false;
+function celebrateSurpriseOpen(eventId,eventData,thread){
+  if(!eventData || eventData.sender!==me) return;
+  const key=`pulse_surprise_opened_${thread?.id||"main"}_${eventId}`;
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1");}catch(e){}
+  surpriseToastQueue.push({eventId,eventData});
+  if(!surpriseToastBusy)playSurpriseToast();
+}
+function playSurpriseToast(){
+  const next=surpriseToastQueue.shift();if(!next){surpriseToastBusy=false;return;}
+  surpriseToastBusy=true;
+  const who=next.eventData.openedBy||partner||"Someone";
+  $("surprise-sender-title").textContent=who+" opened your surprise!";
+  $("surprise-sender-copy").textContent="Your note made it to their heart.";
+  const toastEl=$("surprise-sender-toast");toastEl.hidden=false;
+  const timer=setTimeout(()=>{toastEl.hidden=true;setTimeout(playSurpriseToast,300);},3100);
+  toastEl.onclick=()=>{clearTimeout(timer);toastEl.hidden=true;setTimeout(playSurpriseToast,150);};
+}
+function maybeCelebrateSurpriseOpen(id,data,thread){
+  if(data?.type==="surprise" && data.sender===me && data.openedAt) celebrateSurpriseOpen(id,{sender:data.sender,openedBy:data.openedBy},thread);
+}
+function watchSurpriseEvents(thread){
+  if(!thread || decoyMode) return ()=>{};
+  return onSnapshot(collection(db,...threadBase(thread),"surpriseOpens"),snap=>{
+    snap.docs.forEach(d=>{const ev=d.data()||{};if(ev.sender===me)celebrateSurpriseOpen(d.id,ev,thread);});
+  },err=>console.warn("Surprise-open sync needs Firestore rules for the surpriseOpens subcollection:",err?.code||err));
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  if(!$("surprise-compose-back").hidden)closeSurpriseComposer();
+  else if(!$("surprise-gate-back").hidden)$("surprise-gate-back").hidden=true;
+  else if(!$("surprise-reveal-back").hidden)closeSurpriseReveal();
+},true);
+
 sendBtn.addEventListener("click",sendMessage);
 
 /* ---- two-tier media: tiny thumbnail lives in the message doc (fast first load),
@@ -4759,5 +5175,5 @@ function decoyOpenSearch(){decoySearch.classList.add("show");dEl(decoySearch,"se
   startIdleWatch();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2a7582768111645',t:'MTc4NjYyMDE3MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2b5d3635fc43b94',t:'MTc4Njc3MjAxOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2bf448d2c669af9',t:'MTc4Njg3MTAyNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2cca094aced6460',t:'MTc4NzAxMTExMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2cd048bab4788f7',t:'MTc4NzAxNTIwNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a35aa31bc9fc7cd7',t:'MTc4ODUwMDE5Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a42d0be09eeb931c',t:'MTc5MDcwNjQ5Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a4971cf5ccabe893',t:'MTc5MTgxODY4Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5a940025a54a721',t:'MTc5NDY5MzIxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5a940025a54a721',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5b6f6fdcf199834',t:'MTc5NDgzNzAyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5b6f6fdcf199834',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
