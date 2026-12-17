@@ -408,25 +408,19 @@
 
   /* ---------- composer ---------- */
   .composer{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:8px;flex-shrink:0;position:relative;}
-  .composer-row{display:flex;align-items:flex-end;gap:6px;}
-  .pill{flex:1;display:flex;align-items:flex-end;gap:6px;background:#222228;border:1px solid var(--border);border-radius:20px;padding:6px 6px 6px 12px;transition:all .2s;}
+  .composer-row{display:flex;align-items:center;gap:8px;}
+  .pill{min-height:48px;flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#222228;border:1px solid var(--border);border-radius:20px;padding:7px 12px;transition:all .2s;}
   .pill:focus-within{border-color:rgba(255,255,255,0.18);background:#2A2A32;}
-  #msg-input{flex:1;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:var(--font-body);font-size:14px;max-height:110px;line-height:1.45;padding:4px 0;}
+  #msg-input{flex:1;min-width:0;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:var(--font-body);font-size:14px;max-height:110px;line-height:1.45;padding:4px 0;}
   #msg-input::placeholder{color:var(--text-3);}
-  .send-btn{width:38px;height:38px;border-radius:50%;border:none;flex-shrink:0;background:#F2F0E8;color:#0A0A0C;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s var(--ease);}
+  .send-btn{width:44px;height:44px;border-radius:50%;border:none;flex-shrink:0;background:#F2F0E8;color:#0A0A0C;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s var(--ease);}
   .send-btn svg{width:15px;height:15px;margin-left:1px;}
   .send-btn:disabled{opacity:.3;cursor:not-allowed;}
   .send-btn:not(:disabled):hover{transform:scale(1.05);}
-  .icon-round{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface-soft);color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .18s;}
+  .icon-round{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface-soft);color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .18s;}
   .icon-round:hover{color:var(--text);border-color:var(--border-strong);background:var(--surface-hover);}
   .icon-round svg{width:15px;height:15px;}
   .icon-round.recording{color:var(--danger);border-color:rgba(255,107,122,0.25);background:rgba(255,107,122,0.08);animation:pulseDot 1s infinite;}
-  .emoji-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface-soft);color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;transition:all .18s;}
-  .emoji-toggle:hover{color:var(--text);border-color:var(--border-strong);}
-  .emoji-pop{position:absolute;bottom:74px;left:10px;display:none;gap:6px;background:#1A1A1E;border:1px solid var(--border);border-radius:16px;padding:10px;flex-wrap:wrap;max-width:300px;box-shadow:var(--shadow-lg);z-index:5;}
-  .emoji-pop.show{display:flex;}
-  .emoji-pop button{font-size:19px;background:none;border:none;cursor:pointer;padding:5px;border-radius:10px;}
-  .emoji-pop button:hover{background:rgba(255,255,255,0.07);}
 
   .scroll-fab{position:absolute;right:16px;bottom:84px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:none;align-items:center;gap:6px;cursor:pointer;box-shadow:var(--shadow);z-index:6;height:34px;padding:0 12px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.6px;}
   .scroll-fab.show{display:flex;}
@@ -500,8 +494,7 @@
     .bubble{max-width:84%;}
   }
   .login-right .form-title{margin-bottom:22px;}
-  .search-box svg,.pin-icon svg,.emoji-toggle svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;}
-  .emoji-toggle svg{width:16px;height:16px;}
+  .search-box svg,.pin-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;}
   .msg-act svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto;}
   .msg-row.call-log .call-log-icon{display:flex;align-items:center;color:var(--text-2);}
   .msg-row.call-log .call-log-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
@@ -551,6 +544,20 @@
   .pw-actions button:disabled{opacity:.35;cursor:not-allowed;}
   .pw-foot{font-family:var(--font-mono);font-size:9.5px;line-height:1.6;color:var(--text-3);margin-top:14px;border-top:1px solid var(--border);padding-top:12px;}
   .enter-btn.busy{opacity:.75;cursor:progress;}
+  .enter-btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .22s var(--ease),box-shadow .28s ease,background .28s ease;}
+  .enter-btn:active:not(:disabled){transform:translateY(1px) scale(.99);}
+  .enter-btn::before{content:"";position:absolute;z-index:0;inset:-35% -25%;pointer-events:none;background:linear-gradient(105deg,transparent 28%,rgba(218,109,132,.08) 40%,rgba(247,171,171,.7) 51%,rgba(255,224,207,.56) 57%,transparent 72%);transform:translateX(-130%) skewX(-12deg);}
+  .enter-btn.launching{box-shadow:0 0 0 1px rgba(241,150,158,.24),0 8px 32px rgba(194,83,111,.28),0 0 24px rgba(244,157,163,.18);}
+  .enter-btn.launching::before{animation:login-light-sweep .82s cubic-bezier(.18,.75,.24,1) both;}
+  .enter-btn>span:not(.login-heart-burst),.enter-btn>svg{position:relative;z-index:2;}
+  .login-heart-burst{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible;}
+  .login-heart{position:absolute;top:55%;width:15px;height:15px;opacity:0;animation:login-heart-rise .86s cubic-bezier(.16,.66,.25,1) both;}
+  .login-heart svg{width:100%;height:100%;fill:rgba(205,91,120,.18);stroke:#b95673;stroke-width:1.6;filter:drop-shadow(0 1px 4px rgba(180,69,100,.25));}
+  @keyframes login-light-sweep{0%{transform:translateX(-130%) skewX(-12deg)}100%{transform:translateX(130%) skewX(-12deg)}}
+  @keyframes login-heart-rise{0%{opacity:0;transform:translate(0,8px) scale(.35) rotate(0)}18%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.78) rotate(var(--turn))}}
+  .send-btn.tap-send{animation:send-button-bloom .34s cubic-bezier(.2,.8,.2,1);}
+  @keyframes send-button-bloom{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(225,144,147,0)}42%{transform:scale(.91);box-shadow:0 0 0 7px rgba(225,144,147,.16)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(225,144,147,0)}}
+  @media(prefers-reduced-motion:reduce){.enter-btn.launching::before,.enter-btn.launching .login-heart,.send-btn.tap-send{animation:none!important}}
 
 
   /* Premium visual layer — deliberately presentation-only; chat logic and data stay unchanged. */
@@ -574,10 +581,10 @@
   .composer{transition:border-color .25s,box-shadow .25s;}
   .composer:focus-within{border-color:rgba(221,199,166,.30);box-shadow:0 12px 36px rgba(0,0,0,.25),0 0 0 3px rgba(221,199,166,.045);}
   .pill{transition:background .2s,border-color .2s;}
-  .icon-btn,.icon-round,.emoji-toggle,.gtab,.load-older,.hub-fbtn,.send-btn,.enter-btn{transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);}
+  .icon-btn,.icon-round,.gtab,.load-older,.hub-fbtn,.send-btn,.enter-btn{transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);}
   .enter-btn,.send-btn{background:#f0e8dc;box-shadow:0 4px 16px rgba(0,0,0,.18);}
   .enter-btn:not(:disabled):hover,.send-btn:not(:disabled):hover{background:#fff8eb;box-shadow:0 6px 22px rgba(221,199,166,.17);}
-  .icon-btn:active,.icon-round:active,.emoji-toggle:active,.send-btn:not(:disabled):active,.gtab:active,.load-older:not(:disabled):active{transform:scale(.94);}
+  .icon-btn:active,.icon-round:active,.send-btn:not(:disabled):active,.gtab:active,.load-older:not(:disabled):active{transform:scale(.94);}
   .gallery{background:linear-gradient(155deg,#161416,#09090c);}
   .gallery.show{animation:premium-fade .25s ease both;}
   .gallery-head{padding:20px 24px;border-color:rgba(236,220,197,.1);background:rgba(18,17,19,.7);}
@@ -596,7 +603,7 @@
   .modal-back,.pw-back{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
   .toast{background:#eee8df;border:1px solid rgba(255,255,255,.3);box-shadow:0 12px 32px rgba(0,0,0,.35);}
   @keyframes premium-fade{from{opacity:0}to{opacity:1}}
-  @media (hover:hover){.icon-btn:hover,.icon-round:hover,.emoji-toggle:hover{background:#353135;border-color:rgba(221,199,166,.26);}.load-older:not(:disabled):hover{border-color:rgba(221,199,166,.35);}}
+  @media (hover:hover){.icon-btn:hover,.icon-round:hover{background:#353135;border-color:rgba(221,199,166,.26);}.load-older:not(:disabled):hover{border-color:rgba(221,199,166,.35);}}
   @media (max-width:760px){
     .gallery-head{padding:16px;gap:8px;}.gallery-grid{padding:14px;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(96px,100%),1fr));}
     .gallery-item{border-radius:12px;}.gallery-title{font-size:16px;}
@@ -667,9 +674,10 @@
   .quick-panel[hidden],.record-status[hidden]{display:none}.quick-heading{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#e4b8a5;font:9px var(--font-mono);letter-spacing:1px}.quick-heading small{letter-spacing:0;color:#b7a7aa;font:10px var(--font-body)}
   .quick-choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.quick-choices button{border:1px solid rgba(239,213,196,.12);border-radius:100px;background:rgba(255,255,255,.05);color:#f1e5df;padding:8px 10px;font:11px var(--font-body);cursor:pointer;transition:background .2s,transform .2s}.quick-choices button:active{transform:scale(.96)}.quick-choices button:hover{background:rgba(239,213,196,.12)}
   .record-status{display:flex;align-items:center;gap:8px;padding:9px 12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(255,125,131,.22);background:rgba(255,95,105,.08);color:#ffc6c7;font:11px var(--font-mono)}
-  .record-status b{font-weight:400}.record-status small{margin-left:auto;color:#d2afb1;font:10px var(--font-body)}.record-dot{width:7px;height:7px;border-radius:50%;background:#ff7e85;animation:pulseDot 1s infinite;}
+  .record-status b{font-weight:400}.record-status small{margin-left:auto;color:#d2afb1;font:10px var(--font-body)}.record-status .record-cancel{flex:0 0 auto;border:1px solid rgba(255,200,202,.24);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.055);color:#ffe1e1;font:10px var(--font-body);cursor:pointer}.record-status .record-cancel:hover{background:rgba(255,255,255,.12)}.record-status .record-cancel:disabled{opacity:.5;cursor:wait}.record-dot{width:7px;height:7px;border-radius:50%;background:#ff7e85;animation:pulseDot 1s infinite;}
   .search-filters{display:flex;gap:8px;margin-top:12px}.search-filters label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:1px solid rgba(236,203,186,.12);border-radius:13px;background:rgba(255,255,255,.035);padding:7px 10px;color:#c8a9a1;font:10px var(--font-mono)}.search-filters input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#eee2dc;color-scheme:dark;font:11px var(--font-body)}
   @media(max-width:380px){.composer-hint{display:none}.quick-choices button{font-size:10px}.search-filters{gap:5px}.search-filters label{padding:7px 6px}}
+  @media(max-width:380px){.record-status{gap:6px;padding:8px}.record-status small{display:none}.record-status .record-cancel{margin-left:auto}}
   @media(max-height:700px){.composer-tools{padding-bottom:4px}.quick-panel{padding:8px;margin-bottom:5px}.quick-choices{margin-top:6px}}
 
 
@@ -968,9 +976,11 @@
   /* Optional local wallpapers. The original per-conversation wallpaper is
      unchanged until the selected asset has successfully loaded. */
   body[data-wallpaper="wall2"] .messages-area > .chat-wallpaper,
-  body[data-wallpaper="wall3"] .messages-area > .chat-wallpaper{background-size:cover;background-position:center;background-repeat:no-repeat;filter:none;--wall-op:.55;}
+  body[data-wallpaper="wall3"] .messages-area > .chat-wallpaper,
+  body[data-wallpaper="wall4"] .messages-area > .chat-wallpaper{background-size:cover;background-position:center;background-repeat:no-repeat;filter:none;--wall-op:.55;}
   body[data-wallpaper="wall2"] .messages-area > .chat-wallpaper{background-image:url("wall2.png");}
   body[data-wallpaper="wall3"] .messages-area > .chat-wallpaper{background-image:url("wall3.jpg");}
+  body[data-wallpaper="wall4"] .messages-area > .chat-wallpaper{background-image:url("wall4.jpg");}
   #wallpaper-status:empty{display:none} #wallpaper-status{color:#e9bda9;margin-top:6px;}
 
 
@@ -1088,7 +1098,7 @@
   /* Keep the composer inside its card at every viewport width. */
   .composer{width:100%;min-width:0}
   .composer-row{width:100%;min-width:0;gap:5px}
-  .composer-row>.icon-round,.composer-row>.emoji-toggle,.composer-row>.send-btn{flex:0 0 auto}
+  .composer-row>.icon-round,.composer-row>.send-btn{flex:0 0 auto}
   .pill{min-width:0;flex:1 1 0}
   #msg-input{min-width:0;width:100%}
   .composer-tools{min-width:0}
@@ -1103,8 +1113,12 @@
   .surprise-gate-art svg{width:82px;height:82px;fill:rgba(241,197,185,.09);stroke:#f3c6bb;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .surprise-reveal-art svg{width:94px;height:94px;fill:rgba(241,197,185,.1);stroke:#ffd5cb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 8px 24px rgba(224,143,148,.22))}
   .surprise-sender-heart svg{width:58px;height:58px;fill:rgba(241,197,185,.12);stroke:#f2c1b7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  @media(max-width:430px){.composer-row{gap:4px}.composer-row>.icon-round,.composer-row>.emoji-toggle{width:30px;height:30px}.send-btn{width:34px;height:34px}.composer{padding:7px}.composer-tools{gap:5px}.composer-hint{display:none}.surprise-tools-btn{padding:6px 8px;font-size:9px}.wrapper-choice{min-width:0;gap:7px;padding:8px}.wrapper-choice-art{width:36px;height:36px}}
-  @media(max-width:350px){.emoji-toggle{display:none}.surprise-tools-btn span{font-size:0}.surprise-tools-btn span:after{content:"Card";font-size:9px}}
+  @media(max-width:430px){.composer-row{gap:7px}.composer-row>.icon-round{width:40px;height:40px}.send-btn{width:42px;height:42px}.pill{min-height:46px;padding-inline:11px}.composer{padding:7px}.composer-tools{gap:5px}.composer-hint{display:none}.surprise-tools-btn{padding:6px 8px;font-size:9px}.wrapper-choice{min-width:0;gap:7px;padding:8px}.wrapper-choice-art{width:36px;height:36px}}
+  @media(max-width:350px){.surprise-tools-btn span{font-size:0}.surprise-tools-btn span:after{content:"Card";font-size:9px}}
+  body.keyboard-open .composer-tools,body.keyboard-open .quick-panel,body.keyboard-open .composer-row>.icon-round{display:none!important}
+  body.keyboard-open .composer{padding:6px}
+  body.keyboard-open .composer-row{gap:8px}
+  body.keyboard-open .pill{min-height:46px}
 
 </style>
 </head>
@@ -1144,7 +1158,7 @@
  <div class="settings-scroll">
   <div class="setting-row"><div><b>Text size</b><small>Make messages easier to read</small></div><select id="setting-text" aria-label="Text size"><option value="normal">Default</option><option value="large">Large</option><option value="larger">Extra large</option></select></div>
   <div class="setting-row"><div><b>Conversation spacing</b><small>Choose your reading rhythm</small></div><select id="setting-spacing" aria-label="Conversation spacing"><option value="normal">Cozy</option><option value="compact">Compact</option><option value="relaxed">Airy</option></select></div>
-  <div class="setting-row"><div><b>Chat wallpaper</b><small>Choose a background for this browser</small><small id="wallpaper-status" role="status" aria-live="polite"></small></div><select id="setting-wallpaper" aria-label="Chat wallpaper"><option value="default">Default (Floral)</option><option value="wall2">Wallpaper 2</option><option value="wall3">Wallpaper 3</option></select></div>
+  <div class="setting-row"><div><b>Chat wallpaper</b><small>Choose a background for this browser</small><small id="wallpaper-status" role="status" aria-live="polite"></small></div><select id="setting-wallpaper" aria-label="Chat wallpaper"><option value="default">Original floral</option><option value="wall2">Dark rose</option><option value="wall3">Rose-petal frame</option><option value="wall4">Midnight garden</option></select></div>
   <div class="setting-row"><div><b>Wallpaper visibility</b><small>Keep your wallpaper, adjust its strength</small></div><select id="setting-wall" aria-label="Wallpaper visibility"><option value="soft">Soft</option><option value="normal">Original</option><option value="strong">More visible</option></select></div>
   <label class="setting-row setting-toggle"><span><b>Reduce animations</b><small>Less movement throughout the app</small></span><input type="checkbox" id="setting-motion"><span class="switch" aria-hidden="true"></span></label>
   <label class="setting-row setting-toggle"><span><b>Message sound</b><small>For incoming messages when not focused</small></span><input type="checkbox" id="setting-sound"><span class="switch" aria-hidden="true"></span></label>
@@ -1341,11 +1355,9 @@
       <div class="composer">
         <div class="composer-tools"><button type="button" id="quick-toggle" class="quick-toggle" aria-expanded="false" aria-controls="quick-panel"><span>✦</span> Tiny love notes</button><span class="composer-hint" id="composer-nickname">A little thought goes a long way</span><button type="button" class="surprise-tools-btn" id="surprise-open" title="Create a custom surprise card" aria-label="Create a custom surprise card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z"/></svg><span>Surprise card</span></button></div>
         <div class="quick-panel" id="quick-panel" hidden><div class="quick-heading"><span>A LITTLE FLIRTING</span><small>Tap to add · make it yours</small></div><div class="quick-choices"><button type="button" class="quick-general" data-quick="Thinking of you 🤍">Thinking of you 🤍</button><button type="button" class="quick-general" data-quick="How was your day? ✨">How was your day? ✨</button><button type="button" class="quick-general" data-quick="Can we talk when you're free?">Let's talk ☎</button><button type="button" class="quick-general" data-quick="Good night, sleep well 🌙">Good night 🌙</button><button type="button" class="quick-romantic" hidden data-quick="I was going to be productive… then I thought of you again 🙄💗">You distracted me 🙄</button><button type="button" class="quick-romantic" hidden data-quick="Official complaint: you are far too easy to miss. Please report to my inbox 🥺">A tiny complaint 🥺</button><button type="button" class="quick-romantic" hidden data-quick="Important question: when are you letting me steal a little of your time? 😌">One serious question 😌</button><button type="button" class="quick-romantic" hidden data-quick="Stop being this adorable, I have things to do 😤💗">Please behave 😤</button><button type="button" class="quick-romantic" hidden data-quick="I had a clever line ready… then you smiled and I forgot it. 🌸">You win again 🌸</button><button type="button" class="quick-romantic" hidden data-quick="Good night, favourite human. Dream of something lovely… preferably me 🌙">Good night, favourite 🌙</button></div></div>
-        <div class="record-status" id="record-status" hidden role="status"><span class="record-dot"></span><span>Recording voice</span><b id="record-time">0:00</b><small>Tap mic to send</small></div>
+        <div class="record-status" id="record-status" hidden role="status"><span class="record-dot"></span><span>Recording voice</span><b id="record-time">0:00</b><small>Tap mic to send</small><button type="button" class="record-cancel" id="record-cancel">Cancel</button></div>
         <div class="reply-preview" id="reply-preview"><div class="rp-text" id="reply-preview-text"></div><button id="reply-cancel" aria-label="Cancel reply">✕</button></div>
-        <div class="emoji-pop" id="emoji-pop"></div>
         <div class="composer-row">
-          <button class="emoji-toggle" id="emoji-toggle" aria-label="Insert emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button>
           <input type="file" id="file-input" accept="image/*" hidden />
           <button class="icon-round" id="attach-btn" title="Photo" aria-label="Attach a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21.44 11.05 12.25 20.24a5.5 5.5 0 0 1-7.78-7.78l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.2 9.19a1.5 1.5 0 0 1-2.12-2.12l8.49-8.48"/></svg></button>
           <div class="pill"><textarea id="msg-input" rows="1" placeholder="Type a message…" aria-label="Message"></textarea></div>
@@ -1455,7 +1467,6 @@ import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPe
 import { getFirestore, collection, addDoc, doc, getDoc, setDoc, onSnapshot, query, orderBy, serverTimestamp, updateDoc, getDocs, getDocsFromServer, getDocFromServer, deleteDoc, writeBatch, limit as fbLimit, startAfter, arrayUnion, clearIndexedDbPersistence, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const CFG = window.APP_CONFIG;
-const EMOJIS = ["😀","😂","❤️","🔥","👍","🎉","😢","😮","🙏","✨","😘","🤔","🥺","😍","🤍","🌙","☀️","🌸","🍓","💌","🫶","😊"];
 const REACT_EMOJIS = ["❤️","😂","😮","😢","🙏","🔥"];
 const LIVE_WINDOW = 20;      // live listener window — tiny first payload; older loads lazily
 const OLDER_PAGE  = 30;      // how many older messages per "Load older" click
@@ -1491,7 +1502,7 @@ try{ const saved=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");
   if(["normal","large","larger"].includes(saved.text)) preferences.text=saved.text;
   if(["normal","compact","relaxed"].includes(saved.spacing)) preferences.spacing=saved.spacing;
   if(["normal","soft","strong"].includes(saved.wall)) preferences.wall=saved.wall;
-  if(["default","wall2","wall3"].includes(saved.wallpaper)) preferences.wallpaper=saved.wallpaper;
+  if(["default","wall2","wall3","wall4"].includes(saved.wallpaper)) preferences.wallpaper=saved.wallpaper;
   if(typeof saved.motion==="boolean") preferences.motion=saved.motion;
   if(typeof saved.sound==="boolean") preferences.sound=saved.sound;
 }catch(e){}
@@ -1499,7 +1510,7 @@ let wallpaperProbe=0;
 function applyWallpaperChoice(){
   const selected=preferences.wallpaper, status=$("wallpaper-status"), current=++wallpaperProbe;
   if(selected==="default"){document.body.dataset.wallpaper="default";status.textContent="";return;}
-  const path=selected==="wall2"?"wall2.png":"wall3.jpg";
+  const path=({wall2:"wall2.png",wall3:"wall3.jpg",wall4:"wall4.jpg"})[selected];
   status.textContent="Loading wallpaper…";
   const image=new Image();
   image.onload=()=>{if(current!==wallpaperProbe) return; document.body.dataset.wallpaper=selected; status.textContent="";};
@@ -1690,7 +1701,7 @@ function blankSensitiveUI(){
   const wipe=(id)=>{ const el=$(id); if(el) el.textContent=""; };
   wipe("msg-list"); wipe("hub-list"); wipe("gallery-grid");
   try{ lightbox.classList.remove("show"); lightboxImg.src=""; }catch(e){}
-  ["modal-back","welcome-back","call-overlay","gallery","pw-back","emoji-pop","top-menu","search-box"].forEach(id=>{
+  ["modal-back","welcome-back","call-overlay","gallery","pw-back","top-menu","search-box"].forEach(id=>{
     const el=$(id); if(el) el.classList.remove("show");
   });
   ["reply-preview","pinned-bar","conn-banner","load-older-wrap"].forEach(id=>{
@@ -1833,12 +1844,30 @@ $("toggle-visibility").addEventListener("click",(e)=>{
   e.currentTarget.setAttribute("aria-label",shown?"Show password":"Hide password");
 });
 
+function animateLoginEntry(){
+  enterBtn.querySelector(".login-heart-burst")?.remove();
+  const burst=document.createElement("span"); burst.className="login-heart-burst"; burst.setAttribute("aria-hidden","true");
+  const paths=[
+    {left:"23%",dx:"-15px",dy:"-28px",turn:"-18deg"},
+    {left:"51%",dx:"2px",dy:"-39px",turn:"8deg"},
+    {left:"77%",dx:"17px",dy:"-25px",turn:"22deg"}
+  ];
+  for(const item of paths){
+    const heart=document.createElement("span"); heart.className="login-heart"; heart.style.left=item.left;
+    heart.style.setProperty("--dx",item.dx); heart.style.setProperty("--dy",item.dy); heart.style.setProperty("--turn",item.turn);
+    heart.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.7-8-11a4.6 4.6 0 0 1 8-2.9 4.6 4.6 0 0 1 8 2.9c0 6.3-8 11-8 11Z"/></svg>';
+    burst.appendChild(heart);
+  }
+  enterBtn.appendChild(burst); enterBtn.classList.remove("launching"); void enterBtn.offsetWidth; enterBtn.classList.add("launching");
+  clearTimeout(animateLoginEntry.timer); animateLoginEntry.timer=setTimeout(()=>{enterBtn.classList.remove("launching");burst.remove();},950);
+}
 async function doLogin(){
   if(loginBusy || Date.now()<coolUntil) return;
   const typed=passwordInput.value;
   passwordInput.value="";            /* the typed key never sits in the field */
   checkLoginReady();
   if(!typed) return;
+  animateLoginEntry();
   loginBusy=true; loginError.textContent=""; setLoginBusy(true);
   let ok=false, lastErr=null;
   /* The entry ticket is armed BEFORE the sign-in call: Firebase is free to tell
@@ -2008,9 +2037,9 @@ function teardown(){
   try{surpriseComposer.hidden=true;surpriseGate.hidden=true;surpriseReveal.hidden=true;$("surprise-sender-toast").hidden=true;activeSurprise=null;clearSurpriseDraft();}catch(e){}
   try{if(nicknameUnsub){nicknameUnsub();nicknameUnsub=null;}}catch(e){}
   // Do not keep recording or send audio after the privacy lock.
-  try{ if(mediaRecorder && mediaRecorder.state!=="inactive"){ mediaRecorder.onstop=null; mediaRecorder.stop(); } }catch(e){}
-  try{ if(micStream) micStream.getTracks().forEach(t=>t.stop()); }catch(e){}
-  try{ clearTimeout(recTimer); clearInterval(recordTicker); $("record-status").hidden=true; micBtn.classList.remove("recording"); }catch(e){}
+  try{ if(mediaRecorder && mediaRecorder.state!=="inactive"){ mediaRecorder.onstop=null; mediaRecorder.stop(); } mediaRecorder=null; chunks=[]; cancelRecordingRequested=false; }catch(e){}
+  try{ if(micStream) micStream.getTracks().forEach(t=>t.stop()); micStream=null; }catch(e){}
+  try{ clearTimeout(recTimer); clearInterval(recordTicker); $("record-status").hidden=true; micBtn.classList.remove("recording"); micBtn.disabled=false; recordCancelBtn.disabled=false; }catch(e){}
   typingClear();
   presenceStopBeat();
   if(unsubMessages){ try{unsubMessages();}catch(e){} unsubMessages=null; }
@@ -2834,6 +2863,12 @@ function typingClear(){
 
 /* ============ composer ============ */
 const msgInput=$("msg-input"), sendBtn=$("send-btn");
+function animateSendTap(){
+  if(sendBtn.disabled) return;
+  sendBtn.classList.remove("tap-send"); void sendBtn.offsetWidth; sendBtn.classList.add("tap-send");
+  clearTimeout(animateSendTap.timer); animateSendTap.timer=setTimeout(()=>sendBtn.classList.remove("tap-send"),420);
+}
+sendBtn.addEventListener("click",animateSendTap);
 const SEND_ICON=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>`;
 const EDIT_ICON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
 $("quick-toggle").addEventListener("click",()=>{ const panel=$("quick-panel"); panel.hidden=!panel.hidden; $("quick-toggle").setAttribute("aria-expanded",String(!panel.hidden)); });
@@ -2855,8 +2890,28 @@ msgInput.addEventListener("keydown",e=>{
   if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
   if(e.key==="Escape"){ cancelReply(); cancelEdit(); typingClear(); }
 });
-msgInput.addEventListener("focus",()=> setTimeout(()=>{ if(isNearBottom()) scrollToBottom(); },300));
-if(window.visualViewport) window.visualViewport.addEventListener("resize",()=> setTimeout(()=>{ if(isNearBottom()) scrollToBottom(); },100));
+let composerViewportBaseline=Math.max(window.innerHeight,window.visualViewport?.height||0);
+function updateComposerKeyboardState(){
+  const active=document.activeElement;
+  const onMessageInput=active===msgInput || active?.dataset?.originalId==="msg-input";
+  const compactViewport=window.matchMedia("(max-width:760px)").matches || (navigator.maxTouchPoints||0)>0;
+  let keyboardVisible=false;
+  if(onMessageInput && compactViewport){
+    if(!window.visualViewport) keyboardVisible=true;
+    else{
+      const currentHeight=Math.min(window.innerHeight,window.visualViewport.height);
+      const reference=Math.max(composerViewportBaseline,window.innerHeight);
+      keyboardVisible=(reference-currentHeight)>Math.max(120,reference*.17);
+      if(!keyboardVisible && currentHeight>=composerViewportBaseline-70) composerViewportBaseline=Math.max(window.innerHeight,currentHeight);
+    }
+  }else composerViewportBaseline=Math.max(window.innerHeight,window.visualViewport?.height||0);
+  document.body.classList.toggle("keyboard-open",!!(onMessageInput&&compactViewport&&keyboardVisible));
+}
+document.addEventListener("focusin",updateComposerKeyboardState,true);
+document.addEventListener("focusout",()=>setTimeout(updateComposerKeyboardState,80),true);
+window.addEventListener("resize",updateComposerKeyboardState);
+msgInput.addEventListener("focus",()=>{updateComposerKeyboardState();setTimeout(()=>{ if(isNearBottom()) scrollToBottom(); },300);});
+if(window.visualViewport) window.visualViewport.addEventListener("resize",()=>{updateComposerKeyboardState();setTimeout(()=>{ if(isNearBottom()) scrollToBottom(); },100);});
 
 /* ============ welcome modal (admin-set message, typewriter effect) ============ */
 const welcomeBack=$("welcome-back"), welcomeCard=$("welcome-card"),
@@ -4155,53 +4210,69 @@ const lightbox=$("lightbox"), lightboxImg=$("lightbox-img");
 function openLightbox(src){ lightboxImg.src=src; lightbox.classList.add("show"); }
 lightbox.addEventListener("click",()=>{ lightbox.classList.remove("show"); lightboxImg.src=""; });
 
-const MAX_MS=20000; const micBtn=$("mic-btn");
-let mediaRecorder=null, chunks=[], micStream=null, recTimer=null, recordTicker=null;
+const MAX_MS=20000; const micBtn=$("mic-btn"), recordCancelBtn=$("record-cancel");
+let mediaRecorder=null, chunks=[], micStream=null, recTimer=null, recordTicker=null, cancelRecordingRequested=false;
 function blobToDataURL(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(b); }); }
+function releaseMicStream(){
+  if(!micStream) return;
+  try{micStream.getTracks().forEach(t=>t.stop());}catch(e){}
+  micStream=null;
+}
+function cancelVoiceRecording(){
+  if(!mediaRecorder || mediaRecorder.state!=="recording") return;
+  cancelRecordingRequested=true;
+  micBtn.disabled=true; recordCancelBtn.disabled=true;
+  $("record-status").hidden=true; micBtn.classList.remove("recording");
+  clearTimeout(recTimer); clearInterval(recordTicker);
+  try{mediaRecorder.stop();}catch(e){
+    cancelRecordingRequested=false; mediaRecorder=null; chunks=[]; releaseMicStream();
+    micBtn.disabled=false; recordCancelBtn.disabled=false;
+  }
+}
+recordCancelBtn.addEventListener("click",cancelVoiceRecording);
 micBtn.addEventListener("click",async()=>{
-  if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
+  if(mediaRecorder){ if(mediaRecorder.state==="recording") mediaRecorder.stop(); return; }
   if(!navigator.mediaDevices || !window.MediaRecorder){ toast("Voice not supported here"); return; }
   const recordingThread=activeThread;
   try{ micStream=await guardedMedia({audio:true}); }catch(e){ toast("Microphone denied"); return; }
-  if(locked || !recordingThread || activeThread!==recordingThread){ micStream.getTracks().forEach(t=>t.stop()); return; }
-  chunks=[];
+  if(locked || !recordingThread || activeThread!==recordingThread){ releaseMicStream(); return; }
+  chunks=[]; cancelRecordingRequested=false;
   // Ask for a speech-friendly bitrate; browsers may choose their own value.
-  try{ mediaRecorder=new MediaRecorder(micStream,{audioBitsPerSecond:48000}); }
-  catch(e){ try{ mediaRecorder=new MediaRecorder(micStream); }catch(err){ toast("Couldn't start recording"); micStream.getTracks().forEach(t=>t.stop()); return; } }
-  mediaRecorder.ondataavailable=e=>{ if(e.data && e.data.size>0) chunks.push(e.data); };
-  mediaRecorder.onstop=async()=>{
+  let recorder;
+  try{ recorder=new MediaRecorder(micStream,{audioBitsPerSecond:48000}); }
+  catch(e){ try{ recorder=new MediaRecorder(micStream); }catch(err){ toast("Couldn't start recording"); releaseMicStream(); return; } }
+  mediaRecorder=recorder;
+  recorder.ondataavailable=e=>{ if(e.data && e.data.size>0) chunks.push(e.data); };
+  recorder.onstop=async()=>{
+    const cancelled=cancelRecordingRequested;
+    cancelRecordingRequested=false;
     clearTimeout(recTimer); clearInterval(recordTicker); $("record-status").hidden=true; micBtn.classList.remove("recording");
-    micStream.getTracks().forEach(t=>t.stop());
-    const blob=new Blob(chunks,{type:mediaRecorder.mimeType||"audio/webm"});
-    mediaRecorder=null;
+    releaseMicStream();
+    const audioChunks=chunks; chunks=[];
+    if(mediaRecorder===recorder) mediaRecorder=null;
+    micBtn.disabled=false; recordCancelBtn.disabled=false;
+    if(cancelled){toast("Recording cancelled");return;}
+    const blob=new Blob(audioChunks,{type:recorder.mimeType||"audio/webm"});
     if(blob.size<300){ toast("Too short"); return; }
     // Base64 adds roughly one third; keep the encoded value within SAFE.
     if(Math.ceil(blob.size/3)*4+128>SAFE){ toast("Voice file is too large — try a shorter recording"); return; }
     toast("Sending voice…");
     try{ const audioData=await blobToDataURL(blob); if(!locked && activeThread===recordingThread) await sendVoiceMessage(audioData); }catch(e){ toast("Couldn't send voice"); }
   };
-  mediaRecorder.start(); micBtn.classList.add("recording");
+  recorder.start(); micBtn.classList.add("recording");
   const recordStart=Date.now(); $("record-time").textContent="0:00"; $("record-status").hidden=false;
+  recordCancelBtn.disabled=false;
   clearInterval(recordTicker); recordTicker=setInterval(()=>{ const seconds=Math.min(MAX_MS/1000,Math.floor((Date.now()-recordStart)/1000)); $("record-time").textContent="0:"+String(seconds).padStart(2,"0"); },250);
-  toast("Recording… tap again to stop");
-  recTimer=setTimeout(()=>{ if(mediaRecorder && mediaRecorder.state==="recording") mediaRecorder.stop(); },MAX_MS);
+  toast("Recording… tap the mic to finish or Cancel to discard");
+  recTimer=setTimeout(()=>{ if(mediaRecorder===recorder && recorder.state==="recording") recorder.stop(); },MAX_MS);
 });
 
-/* ============ emoji ============ */
-const emojiPop=$("emoji-pop");
-EMOJIS.forEach(em=>{
-  const b=document.createElement("button"); b.type="button"; b.textContent=em; b.setAttribute("aria-label",`Insert ${em}`);
-  b.onclick=()=>{ msgInput.value+=em; msgInput.focus(); autoGrow(); sendBtn.disabled=!msgInput.value.trim(); };
-  emojiPop.appendChild(b);
-});
-$("emoji-toggle").addEventListener("click",(e)=>{ e.stopPropagation(); emojiPop.classList.toggle("show"); });
+/* Global click handling for reactions and message actions. */
 document.addEventListener("click",(e)=>{
-  if(!emojiPop.contains(e.target) && e.target.id!=="emoji-toggle") emojiPop.classList.remove("show");
   if(!e.target.closest(".reaction-bar") && !e.target.closest(".msg-act") && !e.target.closest(".bubble"))
     document.querySelectorAll(".reaction-bar.show").forEach(b=>b.classList.remove("show"));
   if(!e.target.closest(".msg-row")) document.querySelectorAll(".msg-row.show-actions").forEach(r=>r.classList.remove("show-actions"));
 });
-
 
 /* ==================== voice calls — WebRTC with Firestore signaling ==================== */
 const callsCol = ()=>callsColOf(activeThread);
@@ -5113,7 +5184,6 @@ function startDecoy(){
   dEl(decoyChat,"call-btn").onclick=()=>toast("Call unavailable");
   dEl(decoyChat,"attach-btn").onclick=()=>toast("Photo upload unavailable");
   dEl(decoyChat,"mic-btn").onclick=()=>toast("Voice unavailable");
-  dEl(decoyChat,"emoji-toggle").onclick=()=>{input.value+=" 🤍";input.dispatchEvent(new Event("input"));input.focus();};
   const menu=dEl(decoyChat,"top-menu"), menuBtn=dEl(decoyChat,"menu-btn");
   menuBtn.onclick=e=>{e.stopPropagation();menu.classList.toggle("show");menuBtn.setAttribute("aria-expanded",String(menu.classList.contains("show")));};
   dEl(decoyChat,"menu-settings").onclick=()=>{menu.classList.remove("show");openSettings();};
