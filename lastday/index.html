@@ -663,18 +663,18 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
 <!-- ═══════════ audio consent gate (cookie-style) ═══════════ -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="অডিও চালু করা নিয়ে সিদ্ধান্ত" hidden>
   <div class="gate-card">
-    <div class="gate-emo">🎧</div>
+    <div class="gate-emo"><i class="fa-regular fa-headphones fa-xl"></i></div>
     <p class="gate-t">অডিও play এর জন্য পারমিশন প্রয়োজন</p>
     <p class="gate-s">এই অ্যালবামে ঢুকলে কলেজের শেষদিনের কিছু অডিও <b>play</b> হবে। চালু রাখবে, নাকি এখন না?</p>
     <div class="gate-btns">
       <button class="btn btn-solid" id="gateYes" type="button">হ্যাঁ, শুনি ✓</button>
       <button class="btn btn-ink" id="gateNo" type="button">না, এখন না</button>
     </div>
-    <p class="gate-fine">সিদ্ধান্ত মনে রাখা হবে — পরে বদলাতে চাইলে ব্রাউজারের স্টোরেজ মুছে দাও।</p>
+    <p class="gate-fine"></p>
   </div>
 </div>
 <script>
-/* প্রতিবার ঢুকার সময়ই গেট — কোনো সিদ্ধান্ত মনে রাখা হবে না */
+
 (function(){ document.getElementById('gate').hidden = false; document.documentElement.classList.add('gate-on'); })();
 </script>
 
@@ -701,9 +701,9 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
       <span class="tape-strip">নটর ডেম কলেজ · ২৭ ব্যাচ · গ্রুপ ১১ · ARCHIVE № 01</span>
       <h1>শেষ দিনের<br><span class="pen">স্মৃতিখাতা</span></h1>
       <p class="lead">
-        নটর ডেম কলেজের ২৭ ব্যাচ, গ্রুপ ১১। ৬ ডিসেম্বর ছিল আমাদের শেষ ক্লাস —
+        নটর ডেম কলেজ, ২৭ ব্যাচ। ৬ ডিসেম্বর ছিল আমাদের শেষ ক্লাস —
         হাসি, কান্না, কুইজ, ল্যাবের প্যারা, সারারাত পড়েও ফেইল হয়ে বসে থাকা।
-        ছবিগুলো এখানে সাজানো। তোমরা যতবার খোলো, ততবার সেই দিনটা ফিরে আসে।
+        ছবিগুলো এখানে সাজানো। তোরা যতবার খুলিস, স্মৃতির পাতায় ততবার সেই দিনটা ফিরে আসে।
       </p>
       <p class="hero-note">one last day, a thousand memories</p>
       <div class="hero-cta">
@@ -711,10 +711,10 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.71 3.5 1.15 15l3.42 5.96h6.84L14.85 15 7.71 3.5Zm.98 0L12 10.2 15.31 3.5H8.69ZM16.3 6.1l-3.44 5.96 3.44 5.96h6.83L23.13 12l-6.83-5.9Z"/></svg>
           Google Drive-এ সব ফাইল
         </a>
-        <a class="btn btn-ink" href="#gallery">অ্যালবাম খোলো ↓</a>
+        <a class="btn btn-ink" href="#gallery">অ্যালবাম খোল ↓</a>
       </div>
       <div class="stamp" aria-label="তারিখ">
-        <span class="s1">০৬ · ১২ · ২০২৬</span>
+        <span class="s1">০১•০৯•২০২৫<br>—<br>০৬ · ১২ · ২০২৬</span>
         <span class="s2">NDC — THE LAST DAY</span>
       </div>
       <ul class="stats">
