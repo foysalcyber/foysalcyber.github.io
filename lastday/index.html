@@ -1721,12 +1721,12 @@ let audioIdx = -1, currentAudio = null, audioUnlocked = false;
 function playNextAudio(){
   if(!audioUnlocked) return;
   audioIdx++;
-  if(audioIdx >= AUDIO_QUEUE.length) return;      /* কিউ শেষ */
+  if(audioIdx >= AUDIO_QUEUE.length) return;      
   const a = new Audio(AUDIO_QUEUE[audioIdx]);
   currentAudio = a;
   a.addEventListener('ended', ()=> setTimeout(playNextAudio, AUDIO_GAP_MS));
-  a.addEventListener('error', ()=> setTimeout(playNextAudio, 300)); /* ফাইল না থাকলে পরেরটা */
-  a.play().catch(()=>{ /* ব্লক হলে নীরবে বাদ — পেজ ভাঙবে না */ });
+  a.addEventListener('error', ()=> setTimeout(playNextAudio, 300)); 
+  a.play().catch(()=>{  });
 }
 function startAudioQueue(){ audioIdx = -1; playNextAudio(); }
 
@@ -1735,14 +1735,14 @@ function unlockPage(){
   document.documentElement.classList.remove('gate-on');
   if(gate) gate.hidden = true;
 }
-/* গেট প্রতিবার পেজে ঢুকার সময়ই আগের স্ক্রিপ্ট খুলে দেয় — কিছু মনে রাখা হয় না */
+
 $('#gateYes').addEventListener('click', ()=>{
   audioUnlocked = true; unlockPage(); startAudioQueue();
 });
 $('#gateNo').addEventListener('click', ()=>{
   audioUnlocked = false; unlockPage();
 });
-/* গেট চলাকালীন কীবোর্ড-স্ক্রলও বন্ধ */
+
 document.addEventListener('keydown', (e)=>{
   if(!document.documentElement.classList.contains('gate-on')) return;
   if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)) e.preventDefault();
@@ -1772,7 +1772,7 @@ const firebaseConfig = {
   appId: "1:179892578195:web:c957bf3e07db7aff3aaa66",
   measurementId: "G-JQ3T22ZECT"
 };
-/* ⚠️ অ্যাডমিন ইমেইল — FIRESTORE-RULES.txt-তেও এটাই আছে, দুই জায়গায় এক রাখো */
+
 const ADMIN_EMAIL = 'foysal.cyber@gmail.com';
 
 const TYPE_LABEL = { story:'নিজের গল্প', teacher:'শিক্ষকদের কথা', call:'ডাক' };
@@ -1784,13 +1784,13 @@ const STATUS_META = {
 let fbReady = false, fbPromise = null;
 let feedUnsub = null, rosterUnsub = null;
 let admStoryUnsub = null, admRosterUnsub = null;
-let approvedRoster = [];                 /* পাবলিক রেজিস্টারের ক্যাশ (ডুপ্লিকেট চেক + সার্চ) */
+let approvedRoster = [];                
 let admEmail = '';
 let admDupRolls = new Set();
 let admLoaded = { stories:false, roster:false };
 let admState = { tab:'stories', filter:'pending', stories:[], roster:[] };
 
-/* Firebase SDK ব্লকিং নয় — পেজ আগেই খুলবে, SDK পরে নীরবে লোড হবে */
+
 function loadJs(src){
   return new Promise((res, rej)=>{
     const s = document.createElement('script'); s.src = src;
@@ -1809,12 +1809,12 @@ function initFirebase(){
       if(typeof firebase === 'undefined') throw new Error('firebase missing');
       if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       fbReady = true;
-      startFeed();       /* লোড হলেই লাইভ গল্পের ফিড চালু */
-      startRosterFeed(); /* লোড হলেই নাম–রোল রেজিস্টার চালু */
+      startFeed();       
+      startRosterFeed(); 
       return true;
     }catch(e){
       console.warn('firebase init failed', e);
-      fbPromise = null; /* পরে আবার চেষ্টা করা যাবে */
+      fbPromise = null; 
       const rl = $('#rosterList');
       if(rl) rl.innerHTML = '<p class="ro-empty">সংযোগ হয়নি — ইন্টারনেট চেক করে পেজটা রিফ্রেশ করো।</p>';
       const rc = $('#rosterCount');
@@ -1859,7 +1859,7 @@ function statusBadge(st){
   return '<span class="a-status '+m.cls+'">'+m.label+'</span>';
 }
 
-/* — পাবলিক ফিড: শুধু approved গল্প, realtime — */
+
 function startFeed(){
   if(!fbReady){
     const f0 = $('#storyFeed');
@@ -1908,9 +1908,9 @@ $('#storyForm').addEventListener('submit', async (e)=>{
   e.preventDefault();
   const name = $('#stName').value.trim();
   const text = $('#stText').value.trim();
-  if(!name){ toast('নাম তো লিখে দাও ✍️'); $('#stName').focus(); return; }
-  if(text.length < 4){ toast('একটু বেশি লিখে পাঠাও — অন্তত ৪ অক্ষর 💛'); $('#stText').focus(); return; }
-  if(!fbReady){ toast('সংযোগ হয়নি — একটু পরে আবার চেষ্টা করো'); return; }
+  if(!name){ toast('নাম তো লিখে de ✍️'); $('#stName').focus(); return; }
+  if(text.length < 4){ toast('একটু বেশি লিখে patha — অন্তত ৪ অক্ষর 💛'); $('#stText').focus(); return; }
+  if(!fbReady){ toast('সংযোগ হয়নি — একটু পরে আবার চেষ্টা kor'); return; }
   const go = $('#stGo');
   go.disabled = true; go.textContent = 'পাঠানো হচ্ছে…';
   try{
@@ -1921,7 +1921,7 @@ $('#storyForm').addEventListener('submit', async (e)=>{
       status: 'pending',
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    $('#stText').value = ''; /* নাম থেকে যাবে — পরের গল্পের জন্য সুবিধা */
+    $('#stText').value = ''; 
     toast('মডারেশনে পাঠানো হয়েছে ✓ — অ্যাপ্রুভ হলে লাইভ হবে');
   }catch(err){
     console.warn(err);
@@ -1930,8 +1930,7 @@ $('#storyForm').addEventListener('submit', async (e)=>{
   go.disabled = false; go.textContent = 'পাঠাও — মডারেশনে যাবে →';
 });
 
-/* ═══════════ roster: নাম + রোল ═══════════ */
-/* — পাবলিক রেজিস্টার: শুধু approved, রোল অনুযায়ী সাজানো, realtime — */
+
 function startRosterFeed(){
   if(!fbReady || rosterUnsub) return;
   rosterUnsub = firebase.firestore().collection('roster')
