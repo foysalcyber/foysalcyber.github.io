@@ -549,9 +549,9 @@ footer{
 }
 /* ═══════════ audio consent gate ═══════════ */
 .gate{position:fixed; inset:0; z-index:6000; display:flex; align-items:flex-end; justify-content:center;
-  background:rgba(18,12,8,.5); /* অল্প ডার্ক — পেজ পেছনে দেখা যায়, তবু মডাল আলাদা করে দাঁড়ায় */
+  background:rgba(18,12,8,.5); 
   animation:gateIn .4s ease both; touch-action:none}
-.gate[hidden]{display:none} /* display:flex সবসময় জিতত — hidden কাজ করত না, তাই বাটনেও গেট সরত না */
+.gate[hidden]{display:none} 
 @keyframes gateIn{from{opacity:0}}
 .gate-card{width:min(560px,94vw); margin-bottom:clamp(16px,5vh,54px); background:var(--paper,#fbf6ea);
   border:1.5px solid rgba(70,55,40,.25); border-radius:14px; padding:26px 26px 18px; text-align:center;
@@ -1065,7 +1065,7 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
   <div class="sec-head reveal">
     <div>
       <div class="sec-label">// YOUR STORY — তোদের কথাও থাকুক</div>
-      <h2>তুইও লিখে পারিস এখানে</h2>
+      <h2>তুইও লিখতে পারিস এখানে</h2>
       <p class="sec-sub">তোর মনে যা আছে — নাম, কয়েকটা লাইন। এডমিন অ্যাপ্রুভ হলে সবার কাছে লাইভ হয়ে যাবে।</p>
     </div>
   </div>
@@ -1129,9 +1129,9 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
   <div class="sec-head reveal">
     <div>
       <div class="sec-label">// REGISTER খাতা — গ্রুপ ১১</div>
-      <h2>আমরা সবাই — নাম ও রোল</h2>
+      <h2>আমরা সবাই</h2>
       <p class="sec-sub">
-        গ্রুপ-১১-এর প্রত্যেকের নাম ও কলেজ রোল এক জায়গায় থাকুক। নিচে তোমার নাম–রোল জমা দাও —
+        গ্রুপ-১১-এর প্রত্যেকের নাম ও কলেজ রোল এক জায়গায় থাকুক। নিচে তোর নাম–রোল জমা দে—
         মডারেটর অ্যাপ্রুভ করলেই নিচের রেজিস্টারে সবার নাম–রোল একসাথে দেখা যাবে।
       </p>
     </div>
@@ -1139,23 +1139,23 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
   <form class="story-form roster-form reveal" id="rosterForm" novalidate>
     <div class="ro-fields">
       <div>
-        <label class="sf-l" for="roName">তোমার নাম</label>
-        <input class="sf-in" id="roName" type="text" maxlength="60" placeholder="যেমন: ফয়সাল মাহমুদ" autocomplete="name">
+        <label class="sf-l" for="roName">তোর নাম</label>
+        <input class="sf-in" id="roName" type="text" maxlength="60" placeholder="যেমন: Foysal Mahmud" autocomplete="name">
       </div>
       <div>
         <label class="sf-l" for="roRoll">কলেজ রোল</label>
         <input class="sf-in" id="roRoll" type="text" inputmode="numeric" maxlength="12" placeholder="যেমন: 12711068" autocomplete="off">
       </div>
-      <button class="btn btn-solid" type="submit" id="roGo">জমা দাও →</button>
+      <button class="btn btn-solid" type="submit" id="roGo">জমা দে→</button>
     </div>
-    <p class="sf-note">রোল বাংলা (০-৯) বা ইংরেজি সংখ্যায় লিখলেও চলবে — সিস্টেম নিজে ঠিক করে নেবে।</p>
+    <p class="sf-note"></p>
   </form>
   <div class="register-head reveal">
-    <h3 class="register-title">📒 ক্লাস রেজিস্টার — অনুমোদিত নাম ও রোল</h3>
+    <h3 class="register-title"><i class="fa-solid fa-receipt fa-lg"></i> রেজিস্টার খাতা</h3>
     <span class="roster-count" id="rosterCount">… জন · অনুমোদিত</span>
   </div>
   <div class="ro-search reveal">
-    <input class="sf-in" id="rosterSearch" type="search" placeholder="🔎 নাম বা রোল দিয়ে খুঁজো…" aria-label="নাম বা রোল দিয়ে খুঁজো">
+    <input class="sf-in" id="rosterSearch" type="search" placeholder="🔎 নাম বা রোল দিয়ে খোঁজ…" aria-label="নাম বা রোল দিয়ে খোঁজ">
   </div>
   <div class="roster-grid" id="rosterList" aria-live="polite">
     <p class="ro-empty">তালিকা লোড হচ্ছে… — মডারেটরের অ্যাপ্রুভ করা নাম–রোলগুলো এখানে দেখা যাবে।</p>
@@ -1186,7 +1186,7 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
 </footer>
 
 
-<!-- ═══════════ slide-in menu (drawer): সূচিপত্র ═══════════ -->
+<!-- ═══════════ slide-in menu (drawer) ═══════════ -->
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="মেনু — পেজের সব অংশ" aria-hidden="true">
   <span class="drawer-tape" aria-hidden="true"></span>
@@ -1194,7 +1194,7 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
   <div class="drawer-head">
     <span class="drawer-label">// MENU — সূচিপত্র</span>
     <h3 class="drawer-title">এই অ্যালবামে<br><span class="pen">যা যা আছে</span></h3>
-    <p class="drawer-sub">সব ছবি, গল্প আর নাম–রোল — এক ক্লিকে যেকোনো জায়গায় পৌঁছে যাও।</p>
+    <p class="drawer-sub">সব ছবি, গল্প আর নাম–রোল — এক ক্লিকে যেকোনো জায়গায় পৌঁছে যা।</p>
     <span class="drawer-stamp">06 · 12 · 2026 — NDC '27 · GRP-11</span>
   </div>
   <nav class="drawer-nav" aria-label="পেজের অংশসমূহ">
@@ -1252,9 +1252,9 @@ html.gate-on .gate, html.gate-on .gate *{pointer-events:auto !important}
       <button type="button" class="adm-tab" data-tab="roster" role="tab">🎓 নাম–রোল<span class="tab-cnt" id="cntRosterPending"></span></button>
     </div>
     <div class="adm-filters" id="admFilters" aria-label="স্ট্যাটাস ফিল্টার">
-      <button type="button" class="adm-fbtn on" data-f="pending">⏳ পেন্ডিং <span class="cnt"></span></button>
-      <button type="button" class="adm-fbtn" data-f="approved">✅ লাইভ <span class="cnt"></span></button>
-      <button type="button" class="adm-fbtn" data-f="paused">⏸ পজ করা <span class="cnt"></span></button>
+      <button type="button" class="adm-fbtn on" data-f="pending"><i class="fa-solid fa-hourglass-half"></i> পেন্ডিং <span class="cnt"></span></button>
+      <button type="button" class="adm-fbtn" data-f="approved"><i class="fa-solid fa-circle-check"></i> লাইভ <span class="cnt"></span></button>
+      <button type="button" class="adm-fbtn" data-f="paused"><i class="fa-solid fa-circle-pause"></i> পজ করা <span class="cnt"></span></button>
       <button type="button" class="adm-fbtn" data-f="all">সব <span class="cnt"></span></button>
     </div>
     <div id="admBody"><p class="a-empty">লোড হচ্ছে…</p></div>
